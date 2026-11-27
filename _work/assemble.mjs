@@ -103,12 +103,16 @@ function processBody(html, postDir) {
     }
     return `<img${a.replace(/\s+$/, '')}>`;
   });
+  // links: no line break between a link and the punctuation after it; URL-like link text may break after slashes
+  html = html.replace(/<a\b([^>]*)>([^<]*)<\/a>([.,;:!?)])/g, (all, at, txt, punct) => `<a${at}>${txt.includes('/') ? txt.replace(/\//g, '/<wbr>') : txt}</a>\u2060${punct}`);
+  html = html.replace(/<a\b([^>]*)>([^<]*\/[^<]*)<\/a>(?!\u2060)/g, (all, at, txt) => txt.includes('<wbr>') ? all : `<a${at}>${txt.replace(/\//g, '/<wbr>')}</a>`);
   // keyboard-scrollable code blocks
   html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0"$1>');
   // tables with a header row: label every body cell so phones can show stacked cards
   html = html.replace(/<table\b[\s\S]*?<\/table>/g, (t) => {
     const head = /<thead[\s\S]*?<tr[^>]*>([\s\S]*?)<\/tr>/.exec(t);
-    if (!head || /\bclass="[^"]*\bstack\b/.test(t.slice(0, 60))) return t;
+    const ncols = head ? [...head[1].matchAll(/<th\b/g)].length : 0;
+    if (!head || ncols < 5 || /\bclass="[^"]*\bstack\b/.test(t.slice(0, 60))) return t;
     const labels = [...head[1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
     t = t.replace(/<table\b([^>]*)>/, (a, at) => `<table${at} class="stack">`);
     return t.replace(/<tbody[\s\S]*?<\/tbody>/, (tb) => tb.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (tr) => {
@@ -185,7 +189,7 @@ const ogFile = path.join(postDir, 'og.png');
 const tocLinks = toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('');
 const tokens = {
   CHECKED_SHORT: shortDate(m.checked),
-  PUBLISHED: m.date !== m.checked ? ` &middot; Published <time datetime="${m.date}">${shortDate(m.date)}</time>` : '',
+  PUBLISHED_ITEM: m.date !== m.checked ? `<div><dt>Published</dt><dd><time datetime="${m.date}">${shortDate(m.date)}</time></dd></div>` : '',
   OG_IMAGE: BASE + (fs.existsSync(ogFile) ? `posts/${m.slug}/og.png` : 'assets/og.png'),
   OG_ALT: esc(m.title),
   TOC_M: toc.length >= 4 ? `<details class="toc toc-m"><summary>Contents</summary><ol>${tocLinks}</ol></details>` : '',
