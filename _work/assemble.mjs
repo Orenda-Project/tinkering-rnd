@@ -118,7 +118,7 @@ function processBody(html, postDir) {
   html = html.replace(/(<(?:td|th)\b[^>]*>)([\s\S]*?)(<\/(?:td|th)>)/g, (all, o, inner, c) =>
     o + inner.split(/(<[^>]+>)/).map((seg) => seg.startsWith('<') ? seg : seg.replace(/[\w.]+-[\w.]+/g, (t) => (t.length <= 16 ? `<span class="nowrap">${t}</span>` : t))).join('') + c);
   // keyboard-scrollable code blocks
-  html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0"$1>');
+  html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0" role="region" aria-label="Code example"$1>');
   // four-column tables: the last (note) column gets more width on phones
   html = html.replace(/<table\b([^>]*)>([\s\S]*?)<\/table>/g, (all, at, rest) => {
     const th = (/<thead[\s\S]*?<\/thead>/.exec(rest) || [''])[0];

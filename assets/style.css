@@ -89,6 +89,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-wrap: break-word;
   display: flex; flex-direction: column; min-height: 100vh;
+  text-wrap: pretty;
 }
 main { flex: 1 0 auto; width: 100%; }
 img, svg, video { max-width: 100%; height: auto; }
@@ -256,7 +257,8 @@ figcaption { margin-top: var(--s3); font-family: var(--sans); font-size: 0.9375r
 figure { display: grid; justify-items: start; }
 figure > pre, figure > .svg-scroll, figure > svg, figure > .table-wrap { justify-self: stretch; width: 100%; }
 figure > figcaption { justify-self: start; width: 100%; max-width: var(--measure); }
-figure > img { width: 100%; image-rendering: crisp-edges; }
+figure > img { width: 100%; }
+@media (min-width: 600px) { figure > img { image-rendering: crisp-edges; } }
 .svg-scroll {
   padding-bottom: var(--s3);
   max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--fg);
@@ -326,6 +328,8 @@ tr.best td, tr.best th, td.best { color: var(--fg); font-weight: 600; }
   body { background: #fff; color: #000; }
   .site-head, .site-foot, .skip { display: none; }
   pre, .table-scroll { overflow: visible; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { white-space: pre-wrap; }
   a { color: inherit; }
 }
 
