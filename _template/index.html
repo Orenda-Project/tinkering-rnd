@@ -14,11 +14,15 @@
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://orenda-project.github.io/tinkering-rnd/posts/{{SLUG}}/">
-<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta property="og:image" content="{{OG_IMAGE}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{OG_ALT}}">
 <meta property="article:published_time" content="{{DATE}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
@@ -37,18 +41,19 @@
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main" class="wrap post-main">
 <article class="post">
+{{TOC_D}}
   <header class="post-head">
     <p class="crumb"><a href="../../">All posts</a></p>
     <h1>{{TITLE}}</h1>
-    <p class="lede">{{DESCRIPTION}}</p>
     <dl class="status" aria-label="Status of this work">
       <div><dt>Stage</dt><dd class="{{STAGE_CLASS}}">{{STAGE}}</dd></div>
-      <div><dt>Last checked</dt><dd><time datetime="{{CHECKED}}">{{CHECKED_LONG}}</time></dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="{{CHECKED}}">{{CHECKED_SHORT}}</time></dd></div>
       <div><dt>Code</dt><dd><a href="{{CODE_URL}}">{{CODE_LABEL}}</a></dd></div>
     </dl>
-    <p class="byline">By Kamal and the Orenda Project &middot; <time datetime="{{DATE}}">{{DATE_LONG}}</time> &middot; {{READING}} min read</p>
+    <p class="byline">By Kamal and the Orenda Project{{PUBLISHED}} &middot; {{READING}} min read</p>
+{{TOC_M}}
   </header>
 
   <div class="prose">

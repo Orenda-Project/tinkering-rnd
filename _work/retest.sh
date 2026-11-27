@@ -4,5 +4,5 @@ set -e
 cd "$(dirname "$0")/.."
 rm -rf /tmp/oti && mkdir -p /tmp/oti
 rsync -a --exclude .git ./ /tmp/oti/tinkering-rnd/
-(cd /tmp/oti/tinkering-rnd && node _work/assemble.mjs --body _work/dummy-body.html --meta _work/dummy-meta.json --img _work/dummy-img)
+(cd /tmp/oti/tinkering-rnd && node _work/assemble.mjs --body ${BODY:-_work/dummy-body.html} --meta ${META:-_work/dummy-meta.json} --img ${IMG:-_work/dummy-img})
 python3 _work/shoot.py /tmp/oti _work/shots

@@ -8,5 +8,13 @@
   <updated>2026-11-27T00:00:00Z</updated>
   <author><name>Kamal and the Orenda Project</name></author>
 <!-- ENTRIES:START -->
+  <entry>
+    <title>Molde: can a 241 MB offline model write small phone apps?</title>
+    <link href="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/" rel="alternate" type="text/html"/>
+    <id>https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/</id>
+    <published>2026-11-27T00:00:00Z</published>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>A 241 MB offline model writes small phone apps in a language we designed. What we measured, what works, and what still fails.</summary>
+  </entry>
 <!-- ENTRIES:END -->
 </feed>

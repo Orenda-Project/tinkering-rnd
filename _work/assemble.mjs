@@ -58,12 +58,13 @@ const m = {
   code_url: meta.code_url || meta.code || meta.repo,
 };
 m.checked = meta.checked || meta.last_checked || m.date;
-m.code_label = meta.code_label || (m.code_url || '').replace(/^https?:\/\//, '');
+m.code_label = meta.code_label || (/github\.com/.test(m.code_url || '') ? 'GitHub' : (m.code_url || '').replace(/^https?:\/\//, '').split('/')[0]);
 for (const k of ['title', 'description', 'date', 'code_url']) if (!m[k]) die(`meta.${k} is missing`);
 for (const k of ['date', 'checked']) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[k])) die(`meta.${k} must be YYYY-MM-DD, got "${m[k]}"`);
 if (!/^[a-z0-9][a-z0-9-]*$/.test(m.slug)) die(`bad slug "${m.slug}"`);
 if (!['research', 'prototype', 'shipped'].includes(m.stage.toLowerCase())) warn(`stage "${m.stage}" is not Research, Prototype or Shipped`);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const shortDate = (d) => { const [y, mo, da] = d.split('-').map(Number); return `${da} ${MONTHS[mo - 1].slice(0, 3)} ${y}`; };
 const longDate = (d) => { const [y, mo, da] = d.split('-').map(Number); return `${da} ${MONTHS[mo - 1]} ${y}`; };
 
 // ---------- body ----------
@@ -87,6 +88,7 @@ function imageSize(file) {
 function processBody(html, postDir) {
   // image paths: img/x.png, ../img/x.png, _work/img/x.png -> x.png
   html = html.replace(/(src|href)="(?:\.{1,2}\/)*(?:_work\/)?img\//g, '$1="');
+  html = html.replace(/\b(src|href)="\.\/(?!\.)/g, '$1="');
   // images: lazy, async decode, width/height from the file, alt check
   html = html.replace(/<img\b([^>]*?)\/?>/g, (all, attrs) => {
     if (!/\balt=/.test(attrs)) warn(`image without alt: ${attrs.slice(0, 80)}`);
@@ -103,6 +105,21 @@ function processBody(html, postDir) {
   });
   // keyboard-scrollable code blocks
   html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0"$1>');
+  // tables with a header row: label every body cell so phones can show stacked cards
+  html = html.replace(/<table\b[\s\S]*?<\/table>/g, (t) => {
+    const head = /<thead[\s\S]*?<tr[^>]*>([\s\S]*?)<\/tr>/.exec(t);
+    if (!head || /\bclass="[^"]*\bstack\b/.test(t.slice(0, 60))) return t;
+    const labels = [...head[1].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
+    t = t.replace(/<table\b([^>]*)>/, (a, at) => `<table${at} class="stack">`);
+    return t.replace(/<tbody[\s\S]*?<\/tbody>/, (tb) => tb.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, (tr) => {
+      let i = -1;
+      return tr.replace(/<(td|th)\b([^>]*)>/g, (a, tag, at) => {
+        i++;
+        if (tag !== 'td' || /data-label=/.test(at) || !labels[i]) return a;
+        return `<td${at} data-label="${esc(labels[i])}">`;
+      });
+    }));
+  });
   // tables: wrap unless already inside .table-scroll; visible caption goes outside the scroll box
   html = html.replace(/(<div class="table-scroll"[^>]*>\s*)?<table\b[\s\S]*?<\/table>/g, (all, wrapped) => {
     if (wrapped) return all;
@@ -115,11 +132,32 @@ function processBody(html, postDir) {
   html = html.replace(/(<div class="svg-scroll[^>]*>\s*)?<svg\b[\s\S]*?<\/svg>/g, (all, wrapped) => {
     if (wrapped) return all;
     const t = /<title[^>]*>([\s\S]*?)<\/title>/.exec(all);
-    return `<div class="svg-scroll" role="group" aria-label="${esc(t ? t[1].replace(/<[^>]+>/g, '').trim() : 'Diagram')}" tabindex="0">${all}</div>`;
+    const vb = /viewBox="[\d.\s-]*?([\d.]+)\s+[\d.]+"/.exec(all);
+    const narrow = vb && Number(vb[1]) <= 520; // drawn for phones: no scroll box needed
+    return narrow
+      ? `<div class="svg-scroll tall">${all}</div>`
+      : `<div class="svg-scroll" role="group" aria-label="${esc(t ? t[1].replace(/<[^>]+>/g, '').trim() : 'Diagram')}" tabindex="0">${all}</div>`;
   });
   if (/<h1\b/.test(html)) warn('body contains an <h1>; the page title is already the h1');
   if (/!\s*(<|$)/m.test(html.replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<[^>]+>/g, '\n'))) warn('body contains an exclamation mark outside code');
   return html;
+}
+
+function addIds(html) {
+  const used = new Set();
+  const toc = [];
+  html = html.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (all, at, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    let id = (/\bid="([^"]+)"/.exec(at) || [])[1];
+    if (!id) {
+      id = text.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'section';
+      while (used.has(id)) id += '-2';
+      at += ` id="${id}"`;
+    }
+    used.add(id); toc.push([id, text]);
+    return `<h2${at}>${inner}</h2>`;
+  });
+  return { html, toc };
 }
 
 function readingMinutes(html) {
@@ -132,16 +170,26 @@ function readingMinutes(html) {
 const postDir = path.join(ROOT, 'posts', m.slug);
 const tpl = read(path.join(ROOT, '_template', 'index.html'));
 let body = '';
+let toc = [];
 let minutes = meta.reading_minutes || 1;
 if (!PLACEHOLDER) {
   if (!fs.existsSync(BODY)) die(`body file not found: ${BODY}`);
   const raw = read(BODY);
-  body = processBody(raw, postDir);
+  const ided = addIds(processBody(raw, postDir));
+  body = ided.html; toc = ided.toc;
   minutes = meta.reading_minutes || readingMinutes(raw);
 }
 
 const stageClass = ['research', 'prototype', 'shipped'].includes(m.stage.toLowerCase()) ? `stage-${m.stage.toLowerCase()}` : '';
+const ogFile = path.join(postDir, 'og.png');
+const tocLinks = toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('');
 const tokens = {
+  CHECKED_SHORT: shortDate(m.checked),
+  PUBLISHED: m.date !== m.checked ? ` &middot; Published <time datetime="${m.date}">${shortDate(m.date)}</time>` : '',
+  OG_IMAGE: BASE + (fs.existsSync(ogFile) ? `posts/${m.slug}/og.png` : 'assets/og.png'),
+  OG_ALT: esc(m.title),
+  TOC_M: toc.length >= 4 ? `<details class="toc toc-m"><summary>Contents</summary><ol>${tocLinks}</ol></details>` : '',
+  TOC_D: toc.length >= 4 ? `<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol>${tocLinks}</ol></nav>` : '',
   TITLE: esc(m.title), TITLE_JSON: jsonLd(m.title),
   DESCRIPTION: esc(m.description), DESCRIPTION_JSON: jsonLd(m.description),
   SLUG: m.slug, DATE: m.date, DATE_LONG: longDate(m.date),
@@ -152,7 +200,7 @@ const tokens = {
 };
 let page = tpl.replace(/^.*<!-- TEMPLATE-ONLY -->.*\n/m, '');
 page = page.replace(/\{\{([A-Z_]+)\}\}/g, (all, k) => (k in tokens ? tokens[k] : all));
-page = page.replace('<!-- POST-BODY --><!-- /POST-BODY -->', PLACEHOLDER ? '<!-- POST-BODY --><!-- /POST-BODY -->' : `<!-- POST-BODY -->\n${body.trim()}\n<!-- /POST-BODY -->`);
+page = page.replace('<!-- POST-BODY --><!-- /POST-BODY -->', PLACEHOLDER ? '<!-- POST-BODY --><!-- /POST-BODY -->' : body.trim());
 fs.mkdirSync(postDir, { recursive: true });
 fs.writeFileSync(path.join(postDir, 'index.html'), page);
 console.log(`wrote posts/${m.slug}/index.html (${minutes} min read)`);
@@ -164,9 +212,9 @@ if (fs.existsSync(IMG)) {
   let n = 0;
   for (const f of fs.readdirSync(IMG)) {
     const src = path.join(IMG, f);
-    if (fs.statSync(src).isFile()) { fs.copyFileSync(src, path.join(postDir, f)); n++; }
+    if (fs.statSync(src).isFile() && body.includes(`"${f}"`)) { fs.copyFileSync(src, path.join(postDir, f)); n++; }
   }
-  console.log(`copied ${n} image file(s) from ${path.relative(process.cwd(), IMG) || IMG}`);
+  console.log(`copied ${n} referenced image file(s) from ${path.relative(process.cwd(), IMG) || IMG}`);
 }
 for (const [, src] of body.matchAll(/\bsrc="([^"#?:]+)"/g)) {
   if (!fs.existsSync(path.join(postDir, src))) warn(`body references ${src} but it is not in the post folder`);
@@ -209,4 +257,14 @@ const entries = upsert('feed.xml', '<!-- ENTRIES:START -->', '<!-- ENTRIES:END -
 upsert('sitemap.xml', '<!-- URLS:START -->', '<!-- URLS:END -->', /  <url>[\s\S]*?<\/url>/g,
   `  <url><loc>${BASE}posts/${m.slug}/</loc><lastmod>${m.checked}</lastmod></url>`);
 
-console.log('updated index.html, feed.xml, sitemap.xml');
+{
+  // 404 page: link to the newest post
+  const home = read(path.join(ROOT, 'index.html'));
+  const first = /<li data-date[^>]*><a class="post-link" href="([^"]+)"><span class="post-title">([^<]*)<\/span>/.exec(home);
+  const p404 = path.join(ROOT, '404.html');
+  if (first && fs.existsSync(p404)) {
+    const html = read(p404).replace(/<!-- LATEST:START -->[\s\S]*?<!-- LATEST:END -->/, `<!-- LATEST:START --><a href="/tinkering-rnd/${first[1]}">${first[2]}</a><!-- LATEST:END -->`);
+    fs.writeFileSync(p404, html);
+  }
+}
+console.log('updated index.html, feed.xml, sitemap.xml, 404.html');

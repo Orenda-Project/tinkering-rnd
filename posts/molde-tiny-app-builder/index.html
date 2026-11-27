@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Molde: can one tiny model replace a pile of small apps? | Orenda Tinkering R&amp;D</title>
-<meta name="description" content="An offline Android app where a 241 MB model writes a small app from a chat request and edits it from chat. What we built, what we measured, and what did not work.">
+<title>Molde: can a 241 MB offline model write small phone apps? | Orenda Tinkering R&amp;D</title>
+<meta name="description" content="A 241 MB offline model writes small phone apps in a language we designed. What we measured, what works, and what still fails.">
 <link rel="canonical" href="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/atom+xml" title="Orenda Tinkering R&amp;D" href="../../feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Orenda Tinkering R&amp;D">
-<meta property="og:title" content="Molde: can one tiny model replace a pile of small apps?">
-<meta property="og:description" content="An offline Android app where a 241 MB model writes a small app from a chat request and edits it from chat. What we built, what we measured, and what did not work.">
+<meta property="og:title" content="Molde: can a 241 MB offline model write small phone apps?">
+<meta property="og:description" content="A 241 MB offline model writes small phone apps in a language we designed. What we measured, what works, and what still fails.">
 <meta property="og:url" content="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/">
-<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Molde: can a 241 MB offline model write small phone apps?">
 <meta property="article:published_time" content="2026-11-27">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Molde: can one tiny model replace a pile of small apps?","description":"An offline Android app where a 241 MB model writes a small app from a chat request and edits it from chat. What we built, what we measured, and what did not work.","datePublished":"2026-11-27","dateModified":"2026-11-27","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Molde: can a 241 MB offline model write small phone apps?","description":"A 241 MB offline model writes small phone apps in a language we designed. What we measured, what works, and what still fails.","datePublished":"2026-11-27","dateModified":"2026-11-27","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/"}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,22 +40,266 @@
   </div>
 </header>
 
-<main id="main" class="wrap">
+<main id="main" class="wrap post-main">
 <article class="post">
+<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#what-you-can-and-cannot-make-today">What you can and cannot make today</a></li><li><a href="#is-it-useful-today">Is it useful today?</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#a-change-step-by-step">A change, step by step</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#results">Results</a></li><li><a href="#the-app-and-what-it-will-not-claim">The app, and what it will not claim</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#try-it-and-reproduce-it">Try it and reproduce it</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></nav>
   <header class="post-head">
     <p class="crumb"><a href="../../">All posts</a></p>
-    <h1>Molde: can one tiny model replace a pile of small apps?</h1>
-    <p class="lede">An offline Android app where a 241 MB model writes a small app from a chat request and edits it from chat. What we built, what we measured, and what did not work.</p>
+    <h1>Molde: can a 241 MB offline model write small phone apps?</h1>
     <dl class="status" aria-label="Status of this work">
-      <div><dt>Stage</dt><dd class="stage-prototype">Prototype</dd></div>
-      <div><dt>Last checked</dt><dd><time datetime="2026-11-27">27 November 2026</time></dd></div>
-      <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/molde">Orenda-Project/molde</a></dd></div>
+      <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/molde">GitHub</a></dd></div>
     </dl>
-    <p class="byline">By Kamal and the Orenda Project &middot; <time datetime="2026-11-27">27 November 2026</time> &middot; 1 min read</p>
+    <p class="byline">By Kamal and the Orenda Project &middot; 11 min read</p>
+<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#what-you-can-and-cannot-make-today">What you can and cannot make today</a></li><li><a href="#is-it-useful-today">Is it useful today?</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#a-change-step-by-step">A change, step by step</a></li><li><a href="#how-we-trained-it">How we trained it</a></li><li><a href="#results">Results</a></li><li><a href="#the-app-and-what-it-will-not-claim">The app, and what it will not claim</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#try-it-and-reproduce-it">Try it and reproduce it</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
   </header>
 
   <div class="prose">
-<!-- POST-BODY --><!-- /POST-BODY -->
+<p>You open Molde on an Android phone, tap the chat button and type: "track how many glasses of water I drink". A small model running on the phone writes a program, one line at a time, and a Water app appears on screen: today's total against a goal, two one-tap buttons, a form, a chart. You type "add a note field to each drink", and the app changes, keeps every drink you entered, and shows an Undo button. Nothing leaves the phone.</p>
+
+<p>That is the idea. The question we are testing is whether one very small model, trained for a single job, can replace the pile of one-purpose apps we install: a water tracker, a fee register, a cricket scorer. The honest status is "not yet". Here are the facts a reader should have before the details.</p>
+
+<ul>
+<li>About 37 new apps in 100 come out exactly as asked, for the model in the shipped app. About 71 in 100 are at least the right kind of app. (407 new requests; terms below.)</li>
+<li>Molde builds trackers, logs, lists, planners, counters and simple calculators. It does not build games, anything online, or anything that uses the camera or location.</li>
+<li>Speed: a new app takes about 2 seconds on a laptop CPU. In the Android emulator it took 100 to 170 seconds on a busy laptop. We have not measured a phone.</li>
+<li>The shipped model is the older "round 3" model. Our newest model is better at changing apps, is not in the app yet, and has never run on a phone.</li>
+<li>The model writes only MoldeScript, a language we designed for this. It is not a chat assistant.</li>
+<li>Every "critic" and "labeller" in this post was an AI agent, not a person. We say so once, here.</li>
+</ul>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Words used in this post.</div>
+<div class="table-scroll" role="region" aria-label="Words used in this post." tabindex="0">
+<table class="stack">
+<caption>Words used in this post.</caption>
+<thead>
+<tr><th scope="col">Word</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Valid</th><td data-label="Meaning">The program passes our checker. It says nothing about whether the app is what you asked for.</td></tr>
+<tr><th scope="row">Exact</th><td data-label="Meaning">A reviewer read the request and the program and found every named feature present and working.</td></tr>
+<tr><th scope="row">Close</th><td data-label="Meaning">The right kind of app, possibly with something missing.</td></tr>
+<tr><th scope="row">Shipped model</th><td data-label="Meaning">Round 3 (data set v3). It is the model in the app you can download.</td></tr>
+<tr><th scope="row">Newest model</th><td data-label="Meaning">Round 5 (variant c, third epoch). It is not in the app yet.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>We picked the newest model for its results on new apps, where it built the most exactly right of the round 5 candidates. A sibling candidate scored higher on changes (29 of 40 against 25), but built fewer apps right.</p>
+
+<h2 id="what-you-can-and-cannot-make-today">What you can and cannot make today</h2>
+
+<p>A closed language can express only what its parts can express. MoldeScript suits trackers, logs, lists, planners, counters, timers, reminders, simple calculators and charts. By design it leaves out the internet, sync, messaging, camera, microphone, location, printing and heavy algorithms.</p>
+
+<p>Before training we set a gate: at least 90% of in-scope requests, out of 300 varied ones, had to be expressible. Three AI agents wrote a program for each; 237 of the 256 in-scope requests were fully expressed (92.6%), on an early version of the language.</p>
+
+<p>The model does not always know where the limit is. In our failure hunt, 15 requests asked for something the language cannot do, and the model built an app as if it could for 11 of them, refusing none. That is a known flaw. The app now catches some cases, such as messaging requests, in ordinary code and says what Molde cannot do, but not every wording.</p>
+
+<h2 id="is-it-useful-today">Is it useful today?</h2>
+
+<p>Only as a quick personal tracker where you can retry, and where you read the result before trusting it. The model is not trustworthy on the first try. Your data is safe from the model by construction, because the language cannot delete it, and every change can be undone. The web demo draws 15 hand-written apps and runs no model, so it shows what the language can express, not what the model can do.</p>
+
+<h2 id="how-it-works">How it works</h2>
+
+<h3>Why a tiny language</h3>
+
+<p>Big models can write apps, but they need a server, and your request and data travel to it. We wanted private and offline, so the model must live on the phone and be tiny. Ours has 270 million parameters, the numbers it learned in training, in a 241 MB file.</p>
+
+<p>A tiny model cannot write web code reliably. A model reads and writes text in pieces called tokens, roughly a short word or part of a word. We first guessed about 1,000 tokens for an app in web code against about 100 for MoldeScript. Measured on five fixture apps, with the Qwen tokenizer, web code took 5,511 tokens in total and MoldeScript 1,109, about five times fewer. Its syntax also breaks, and nothing stops it writing something unsafe.</p>
+
+<p>So we gave the model something much smaller to write. MoldeScript is our own invention. The language, the checker, the renderer and the decoder are all ours. A whole app is usually 10 to 40 lines. Here is a hand-written Water tracker from the language reference:</p>
+
+<pre tabindex="0"><code>app "Water" drop ocean
+table drink ml num 1..5000 unit "ml"
+setting goal num = 2000 "Daily goal (ml)"
+goal sum(drink.ml today), goal, "today", "ml"
+quick drink, ml, [250, 500]
+form drink
+daybars last 7 days, sum(drink.ml on it)
+list drink</code></pre>
+
+<p>Read it top to bottom. The app is called Water. It keeps a table of drinks, each with an amount in millilitres, and a daily goal the user can change. It shows today's total against the goal, two one-tap buttons, a form, a 7-day bar chart and a list. The screenshot shows the same kind of screen; we do not claim this exact program drew it.</p>
+
+<figure>
+<img src="app-create.png" alt="Android phone screen. A Water app shows 1250 ml of 2000 ml with a progress bar and buttons 250 and 500. A chat panel below shows the request 'a simple to do list' and the text 'Writing the app, 4 lines' above four lines of program text." width="270" height="600" loading="lazy" decoding="async">
+<figcaption>The Molde app. In the chat panel the model is writing a to-do list, one line at a time; four lines have arrived. Behind it is a Water app.</figcaption>
+</figure>
+
+<h3>A program is data, not code</h3>
+
+<p>A MoldeScript program is data. It has no JavaScript, no loops except over data, and no recursion, and its formulas always finish. It says what to keep and what to show, and our renderer, ordinary code written once, reads it and draws the screen. The model's text is never executed, so there is nothing for a bad program to run.</p>
+
+<h3>The checker and the decoder</h3>
+
+<p>Before anything is drawn, a checker reads the whole program. It applies the language's rules: every name declared before it is used, every field typed, numbers inside their ranges. It reports the line, an error code and a suggested fix. If a new version of an app fails, the app keeps the last good version.</p>
+
+<p>The model writes one token at a time, and a decoder is the code that picks each next token. Ours has two rules. A grammar, a rulebook for what text may come next, blocks any token that would break the syntax. A second rule works line by line and allows only names that exist at that point; when a finished line still fails the checker, the decoder samples it again, meaning it asks the model for another try. On a first-round model, 44 requests and one run, valid programs rose from 50% with the plain grammar to 77% with this decoder.</p>
+
+<figure>
+<div class="svg-scroll tall"><svg viewBox="0 0 340 424" role="img" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title>How a request becomes a screen: request, model, checker and decoder, renderer, phone screen, with a dashed edit loop back to the model</title>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/>
+</marker>
+</defs>
+<rect x="10" y="8" width="290" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="24" y="33" fill="var(--fg)" font-size="16" font-weight="600">Your request</text>
+<text x="24" y="55" fill="var(--muted)" font-size="14">typed in chat: "track my water"</text>
+<rect x="10" y="90" width="290" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="24" y="115" fill="var(--fg)" font-size="16" font-weight="600">Model (241 MB)</text>
+<text x="24" y="137" fill="var(--muted)" font-size="14">writes one line at a time</text>
+<rect x="10" y="172" width="290" height="62" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<text x="24" y="197" fill="var(--fg)" font-size="16" font-weight="600">Checker and decoder</text>
+<text x="24" y="219" fill="var(--muted)" font-size="14">bad line: retry. Bad app: keep old</text>
+<rect x="10" y="254" width="290" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="24" y="279" fill="var(--fg)" font-size="16" font-weight="600">Renderer</text>
+<text x="24" y="301" fill="var(--muted)" font-size="14">our code draws the screen</text>
+<rect x="10" y="336" width="290" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<text x="24" y="361" fill="var(--fg)" font-size="16" font-weight="600">Phone screen</text>
+<text x="24" y="383" fill="var(--muted)" font-size="14">your app, your data, on the phone</text>
+<path d="M155 70 V88" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#head)"/>
+<path d="M155 152 V170" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#head)"/>
+<path d="M155 234 V252" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#head)"/>
+<path d="M155 316 V334" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#head)"/>
+<path d="M300 367 H324 V121 H302" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#head)"/>
+<text x="10" y="416" fill="var(--muted)" font-size="14">Dashed: a change request goes back to the model.</text>
+</svg></div>
+<figcaption>From request to screen. Only the second box is a model; the rest is ordinary code.</figcaption>
+</figure>
+
+<h3>Changing an app without losing data</h3>
+
+<p>When an app is changed, the new program is compared with every earlier version. A field that disappears is hidden, never dropped, so its data returns if the field does. A type change that could lose data is refused, and the language has no statement that deletes data. In a test of 5,000 random chains of edits, no stored value was lost or retyped.</p>
+
+<h2 id="a-change-step-by-step">A change, step by step</h2>
+
+<p>Until round 4 the model rewrote the whole program for every change. It often dropped lines, and the shipped model returned the program unchanged 39% of the time. In round 5 the prompt shows numbered lines, and the model answers with a short patch. A real training example:</p>
+
+<pre tabindex="0"><code>Edit request: can headache log remind me at noon and 6pm
+
+Current program:
+1| app "Headache log" pill ocean
+2| table ache severity num 1..10, trigger pick Stress|Sleep|Food|Screen|Weather|Unknown = Unknown, note text?
+3| stat since(ache), "days since the last entry"
+4| stat round(avg(ache.severity last 30 days) * 10) / 10, "average, last 30 days"
+5| form ache
+6| trend ache last 30 days sort at, it.severity
+7| list ache
+
+Answer:
+insert after 7
++ remind "Time to add headaches" at 12:00, 18:00</code></pre>
+
+<p>The answer is two lines: insert a reminder after line 7. The patch language has four operations: insert, replace, delete and move. The app applies the patch, runs the checker, compares the result with the old program, and shows what changed with an Undo button, as in the screenshot below. In an early, not yet conclusive trial on 40 small changes, lines lost fell from 422 to 38.</p>
+
+<figure>
+<img src="app-change-undo.png" alt="Android phone screen. A Water app is open with a chat panel below. The request 'add a note field to each drink' was answered with 'Changed in 116.1 s: adds field drink.note (text); old rows have it empty. Everything you entered is kept.' and an Undo button." width="270" height="600" loading="lazy" decoding="async">
+<figcaption>A change in the app. The reply says what changed, that old rows are kept, and offers Undo. The 116.1 s on screen is not a speed claim for phones.</figcaption>
+</figure>
+
+<h2 id="how-we-trained-it">How we trained it</h2>
+
+<p>To fine-tune a model is to continue training an existing one on examples of the job you want. Ours starts from Gemma 3 270M, a small model from Google, and trains on pairs: a request in, a MoldeScript program out. The data is synthetic. Large language models wrote the programs and the realistic requests, and scripts made variants and edit pairs. Every program went through the checker, and anything that failed was dropped. The data is public, in versions 1 to 4.1.</p>
+
+<p>The newest model trains on the cleaned data set (version 4, with extra edit rows in 4.1), writes edits as patches, and writes a one-line plan before each new app, such as a list of the fields and parts it intends to build. The plan is not checked in the app yet, and we cannot say what it adds. A larger Qwen 0.8B model (504 MB) is an optional, slower download: 22 of 40 small changes at its first epoch, 25 at its second.</p>
+
+<h2 id="results">Results</h2>
+
+<h3>New apps</h3>
+
+<p>Valid is not right. The shipped model's programs were valid 90.6% of the time on a fixed test of 149 requests, and that figure says nothing about whether the apps were right. So we hunted for failures on 407 requests the model had never seen, in several styles, including typos, Roman Urdu (Urdu in Latin letters) and requests the language cannot fulfil. Of the shipped model's programs, 357 (87.7%) were valid. A reviewer read every one: 150 (36.9%) built exactly what was asked, and 70.8% were at least the right kind of app. For English-only requests the exact rate was 42%. For Roman Urdu and mixed requests it was 25%. Our report reads that as a data gap rather than a size limit: translated into English, the right topic came back for 79 of those 81 requests, and the training data held only 5 Roman Urdu creates out of 14,644.</p>
+
+<p>To compare models we labelled the same random 60 of the 407 requests twice, once by the builder of each model and once by an independent critic who labelled blind. The two agreed on 80 to 92% of requests.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Exact builds on the same random 60 requests.</div>
+<div class="table-scroll" role="region" aria-label="Exact builds on the same random 60 requests." tabindex="0">
+<table class="stack">
+<caption>Exact builds on the same random 60 requests.</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">Builder's labels</th><th scope="col">Critic's labels</th><th scope="col">Wrong (critic)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Shipped</th><td data-label="Builder's labels">21</td><td data-label="Critic's labels">22</td><td data-label="Wrong (critic)">18</td></tr>
+<tr><th scope="row">Newest</th><td data-label="Builder's labels">28</td><td data-label="Critic's labels">26</td><td data-label="Wrong (critic)">11</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>Our bar was 60% exact, 36 of 60. The newest model reached 26 to 28 (43 to 47%), so the bar was not met. The gain over the shipped model on exact builds is small enough that 60 requests cannot separate the two, and a 60-request sample is off by about 6 points either way. What does look real is fewer wrong builds, 11 against 18. Seven of the newest model's 11 wrong builds fail to load at all.</p>
+
+<p>The two labellers disagreed in both directions. The largest gap was for another round 5 candidate, where our labels said 25 exact and the independent count was 19. We also withdrew earlier targets of 55 to 62% for new apps and 55 to 65% for changes, which a critic showed were sums of unmeasured guesses.</p>
+
+<h3>Changes</h3>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Small changes done right. The two rows use different test set-ups.</div>
+<div class="table-scroll" role="region" aria-label="Small changes done right. The two rows use different test set-ups." tabindex="0">
+<table class="stack">
+<caption>Small changes done right. The two rows use different test set-ups.</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">Of 40 small changes</th><th scope="col">Of 321 chain steps</th><th scope="col">How measured</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Shipped</th><td data-label="Of 40 small changes">14</td><td data-label="Of 321 chain steps">74</td><td data-label="How measured">through the app</td></tr>
+<tr><th scope="row">Newest</th><td data-label="Of 40 small changes">25</td><td data-label="Of 321 chain steps">181</td><td data-label="How measured">plain test</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>A chain is several changes in a row on one app. Because the two rows were measured differently, treat the gap as a direction, not a size. On long programs the newest model got 30 of 82 chain steps right and the shipped model 3 of 82 (measured through the app). An earlier hunt found the shipped model right on 1 of 70 long-program edits on its own set. Some kinds of change are still weak for the newest model: renaming a field (4 of 28) and reordering (2 of 6).</p>
+
+<h3>What still fails</h3>
+
+<ul>
+<li>About 12% of the shipped model's new programs fail the checker (50 of 407).</li>
+<li>62 of the 407 pass the checker but contain nonsense formulas, such as a label that says "per week" on a per-night average.</li>
+<li>The apps are plain: the shipped model's programs have a median 0.32 of the line count of our hand-written demos. Water is 8 lines against 27.</li>
+</ul>
+
+<aside>
+<h3>What this does not show</h3>
+<p>One rater labelled all 407 requests, and whoever hunted for failures also wrote the test set. The labels came from AI agents. We have no results from real users and no phone measurements.</p>
+</aside>
+
+<h2 id="the-app-and-what-it-will-not-claim">The app, and what it will not claim</h2>
+
+<p>The Android app is built with Flutter and runs the model through llama.cpp. The whole screen is your app, with one chat button. Much of our app work was making it say only what is true. The app compares the program before and after every edit and says "Done" only when the program changed and matches the request. Otherwise it says "I did not apply this", explains why, and keeps your app.</p>
+
+<p>That rule came from failures. An independent critic found that the 0.6.3 build answered "add a weekly total of all spending" with "Done in 118.8 s: Added a chart", which was not what was asked. The next version compares before and after, and holds a change that does not match.</p>
+
+<p>The shipped app runs round 3. Support for the newest model is in the source (version 0.7.0-dev), behind a setting in the model list entry, tested with scripted pages and a fake model, not the real model file. Its patch applier agrees with our reference applier on 1,915 cases: 1,649 real round 5 answers and 266 older edits converted to patches.</p>
+
+<h2 id="what-we-would-do-next">What we would do next</h2>
+
+<ol>
+<li>Publish the newest model, run it in the app, and measure speed on a real phone.</li>
+<li>Fix the load failures: 7 of the 11 wrong builds do not load.</li>
+<li>Run a larger blind comparison of new apps, 200 or more requests with a second labeller, instead of 60.</li>
+<li>Add more English hand-made examples around the misses and retest. Roman Urdu comes later.</li>
+</ol>
+
+<h2 id="try-it-and-reproduce-it">Try it and reproduce it</h2>
+
+<ul>
+<li>Code, language and app: <a href="https://github.com/Orenda-Project/molde">github.com/Orenda-Project/molde</a>. A v0.6.6 pre-release APK (debug build, arm64, runs the shipped model) is on the Releases page. It is older than the 0.7.0-dev source.</li>
+<li>Model files in GGUF format: <a href="https://huggingface.co/oyekamal/molde-tiny">huggingface.co/oyekamal/molde-tiny</a>.</li>
+<li>Training data, versions 1 to 4.1: <a href="https://huggingface.co/datasets/oyekamal/molde-data">huggingface.co/datasets/oyekamal/molde-data</a>. Version 3.1 is the round 4 set, version 4 the cleaned round 5 set, and 4.1 adds edit rows and is still being extended.</li>
+<li>Web demo: <a href="https://orenda-project.github.io/molde/demo/">orenda-project.github.io/molde/demo</a>. Hand-written apps only.</li>
+<li>Train your own: <a href="https://github.com/Orenda-Project/molde/blob/main/TRAINING.md">TRAINING.md</a>. A free Colab T4 is enough for the 270M model.</li>
+</ul>
+
+<p>Licence: the code, the MoldeScript language and its documentation are Apache-2.0. The model weights are fine-tuned from Gemma 3 270M, so they follow Google's Gemma Terms of Use. The dataset is CC BY 4.0.</p>
+
+<h2 id="what-we-would-like-feedback-on">What we would like feedback on</h2>
+
+<p>Our hardest open problem is editing an existing file without dropping the parts the model was not asked to touch. Patches on numbered lines helped a lot, but silent rewrites of untouched lines still happen: in the shipped model, 8 of 119 applied edits. If you have got a small model to edit existing text reliably, we would like to hear how.</p>
   </div>
 </article>
 </main>
@@ -59,7 +307,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p>Written by Kamal and the Orenda Project tinkering team.</p>
-    <p><a href="../../">All posts</a> &middot; <a href="../../about/">About</a> &middot; <a href="../../feed.xml">Feed</a></p>
+    <nav class="foot-nav" aria-label="Footer"><a href="../../">All posts</a><a href="../../about/">About</a><a href="../../feed.xml">Feed</a></nav>
   </div>
 </footer>
 </body>
