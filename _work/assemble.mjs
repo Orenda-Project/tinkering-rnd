@@ -106,6 +106,14 @@ function processBody(html, postDir) {
   // links: no line break between a link and the punctuation after it; URL-like link text may break after slashes
   html = html.replace(/<a\b([^>]*)>([^<]*)<\/a>([.,;:!?)])/g, (all, at, txt, punct) => `<a${at}>${txt.includes('/') ? txt.replace(/\//g, '/<wbr>') : txt}</a>\u2060${punct}`);
   html = html.replace(/<a\b([^>]*)>([^<]*\/[^<]*)<\/a>(?!\u2060)/g, (all, at, txt) => txt.includes('<wbr>') ? all : `<a${at}>${txt.replace(/\//g, '/<wbr>')}</a>`);
+  // paragraphs: keep the last three words together so the last line is never one or two words
+  html = html.replace(/<p>([\s\S]*?)<\/p>/g, (all, inner) => {
+    const i = inner.lastIndexOf('>') + 1;
+    const head = inner.slice(0, i), tail = inner.slice(i);
+    const w = tail.trim().split(/ +/);
+    if (w.length < 4 || w.slice(-3).join(' ').length > 30 || /&nbsp;|\u00a0/.test(tail.slice(-30))) return all;
+    return `<p>${head}${tail.replace(/ +([^ ]+) +([^ ]+)\s*$/, '&nbsp;$1&nbsp;$2')}</p>`;
+  });
   // keyboard-scrollable code blocks
   html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0"$1>');
   // tables with a header row: label every body cell so phones can show stacked cards
