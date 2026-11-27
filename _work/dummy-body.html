@@ -1,0 +1,88 @@
+<p>We wanted to know whether one very small model, trained for one job, could stand in for the pile of single-purpose apps on a phone: a water tracker, a fee register, a cricket scorer. This post says what we built, what we measured and what did not work. The numbers in it are dummy numbers for a design test.</p>
+
+<h2>The problem in plain words</h2>
+<p>A big model can write an app, but it runs on a server and your data goes there too. A model that lives on the phone has to be tiny, about 100 to 300 MB. A tiny model cannot write <code>HTML</code> and <code>JavaScript</code> reliably: an app takes about 1,000 tokens, a single broken bracket ruins it, and nothing stops it writing something unsafe.</p>
+<p>A <strong>token</strong> is a small piece of text, roughly three quarters of a word. A <strong>fine-tune</strong> is more training on top of a finished model, so it does one job well.</p>
+
+<h3>What we gave it to write instead</h3>
+<p>We designed a small language, MoldeScript. A whole app is about 100 tokens. The model never runs anything. A checker validates each program, and only our renderer draws it.</p>
+<ol>
+  <li>The user types a request in chat.</li>
+  <li>The model writes a MoldeScript program, one line at a time.</li>
+  <li>A decoder only lets it emit lines that parse.</li>
+  <li>The checker validates the result. The renderer draws it.</li>
+</ol>
+
+<div class="pair">
+<figure>
+<pre><code>app "Water tracker"
+  state glasses: number = 0
+  state goal: number = 8
+  screen main
+    title "Water today"
+    counter glasses step 1 max goal
+    progress glasses of goal
+    button "Reset" -&gt; set glasses 0</code></pre>
+<figcaption>A complete MoldeScript program, 9 lines. The model wrote this from the request "a water tracker with a goal of 8 glasses".</figcaption>
+</figure>
+<figure class="shot">
+<img src="img/dummy-shot.png" alt="Screenshot of the Molde app showing a list of six cards on a pale background under a teal title bar." width="540" height="1170">
+<figcaption>The same program, drawn by the app on a phone. This is a real screenshot in the final post.</figcaption>
+</figure>
+</div>
+
+<aside>
+<h4>Why not just let the model write JavaScript?</h4>
+<p>We tried the idea on paper first. The size of the output, and the fact that it would have to run unchecked on a phone with a user's private data, made it the wrong trade. A closed language can only say what its parts can say, and that is the point.</p>
+</aside>
+
+<h2>What we measured</h2>
+<p>We tested on 407 brand-new requests the model had never seen. The table shows each model round against the bar we set.</p>
+
+<table>
+<caption>Exact-build rate on 407 new requests, by model round</caption>
+<thead><tr><th>Round</th><th>Training data</th><th class="num">Exact</th><th class="num">Close</th><th class="num">Fails checker</th><th>Note</th></tr></thead>
+<tbody>
+<tr><th scope="row">Round 3 (in the app)</th><td>Cleaned v3</td><td class="num">37%</td><td class="num">71%</td><td class="num">12%</td><td>Shipped build</td></tr>
+<tr><th scope="row">Round 5c</th><td>Cleaned v4, 18,122 rows</td><td class="num">45%</td><td class="num">69%</td><td class="num">12%</td><td>Built and tested, not released</td></tr>
+<tr><th scope="row">Bar</th><td>Set before testing</td><td class="num">60%</td><td class="num">n/a</td><td class="num">n/a</td><td class="bad">Not met</td></tr>
+</tbody>
+</table>
+
+<p>The gap between round 3 and round 5c on exact builds is inside the noise of a 60-request hand-label study. The signal that holds is fewer wrong builds.</p>
+
+<h3>How a patch looks</h3>
+<p>For edits, the model writes patch operations on numbered lines instead of rewriting the whole program. Patch operations won at every epoch.</p>
+<pre><code>edit 3: replace
+  state goal: number = 10
+edit 6: insert after
+  button "Add glass" -&gt; add glasses 1</code></pre>
+
+<blockquote><p>A closed language can only express what its parts can express. That is the honest trade.</p></blockquote>
+
+<figure>
+<svg viewBox="0 0 900 220" role="img" aria-labelledby="d1t d1d" xmlns="http://www.w3.org/2000/svg">
+<title id="d1t">How a request becomes an app</title>
+<desc id="d1d">Four steps in a row: request, model, checker, renderer. The checker can send the program back to the model.</desc>
+<g font-family="Inter, sans-serif" font-size="16" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="70" width="170" height="80" rx="10" fill="none"/><text x="105" y="116" text-anchor="middle" stroke="none">Request</text>
+<rect x="250" y="70" width="170" height="80" rx="10" fill="none"/><text x="335" y="116" text-anchor="middle" stroke="none">Model, 241 MB</text>
+<rect x="480" y="70" width="170" height="80" rx="10" fill="none"/><text x="565" y="116" text-anchor="middle" stroke="none">Checker</text>
+<rect x="710" y="70" width="170" height="80" rx="10" fill="none"/><text x="795" y="116" text-anchor="middle" stroke="none">Renderer</text>
+<path d="M190 110H250M420 110H480M650 110H710" fill="none"/>
+<path d="M565 70V30H335V70" fill="none" stroke-dasharray="6 5"/><text x="450" y="22" text-anchor="middle" stroke="none" font-size="14">invalid: try again</text>
+</g>
+</svg>
+<figcaption>The model writes, the checker decides, and only the renderer draws. Nothing the model writes is ever executed.</figcaption>
+</figure>
+
+<h2>What did not work</h2>
+<ul>
+  <li>Whole-program rewrites lost to patch operations at every epoch.</li>
+  <li>Plan-first creates did not help.</li>
+  <li>A claim we made earlier was wrong. An independent critic relabelled the same builds blind and our own labels had been lenient.</li>
+</ul>
+<p>Speed was measured on a laptop CPU only. We have no phone number yet, so we do not claim one. A very long inline identifier such as <code>molde_tiny_checkpoint_round5c_epoch3_edit_instruction_format_v4</code> should wrap rather than push the page sideways, and a long link <a href="https://huggingface.co/datasets/oyekamal/molde-data/tree/main/some/very/long/path/that/keeps/going">https://huggingface.co/datasets/oyekamal/molde-data/tree/main/some/very/long/path</a> too.</p>
+
+<h2>What comes next</h2>
+<p>Round 5c is built and tested in the app, but not released. Where it goes next depends on what we find when we measure on a phone.</p>

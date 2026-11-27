@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_template/
+
+Sitemap: https://orenda-project.github.io/tinkering-rnd/sitemap.xml

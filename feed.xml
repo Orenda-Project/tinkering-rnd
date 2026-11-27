@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Orenda Tinkering R&amp;D</title>
+  <subtitle>Small experiments from the Orenda Project tinkering team, including what failed.</subtitle>
+  <link href="https://orenda-project.github.io/tinkering-rnd/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://orenda-project.github.io/tinkering-rnd/" rel="alternate" type="text/html"/>
+  <id>https://orenda-project.github.io/tinkering-rnd/</id>
+  <updated>2026-11-27T00:00:00Z</updated>
+  <author><name>Kamal and the Orenda Project</name></author>
+<!-- ENTRIES:START -->
+<!-- ENTRIES:END -->
+</feed>
