@@ -5,7 +5,7 @@
   <link href="https://orenda-project.github.io/tinkering-rnd/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://orenda-project.github.io/tinkering-rnd/" rel="alternate" type="text/html"/>
   <id>https://orenda-project.github.io/tinkering-rnd/</id>
-  <updated>2026-11-27T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
   <author><name>Kamal and the Orenda Project</name></author>
 <!-- ENTRIES:START -->
   <entry>
@@ -13,7 +13,7 @@
     <link href="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/" rel="alternate" type="text/html"/>
     <id>https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/</id>
     <published>2026-11-27T00:00:00Z</published>
-    <updated>2026-11-27T00:00:00Z</updated>
+    <updated>2026-11-28T00:00:00Z</updated>
     <summary>A 241 MB offline model writes small tracker apps in a language we designed. About 4 in 10 new requests come out exactly right. What we measured.</summary>
   </entry>
 <!-- ENTRIES:END -->
