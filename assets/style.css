@@ -256,7 +256,7 @@ figcaption { margin-top: var(--s3); font-family: var(--sans); font-size: 0.9375r
 figure { display: grid; justify-items: start; }
 figure > pre, figure > .svg-scroll, figure > svg, figure > .table-wrap { justify-self: stretch; width: 100%; }
 figure > figcaption { justify-self: start; width: 100%; max-width: var(--measure); }
-figure.shot img { max-width: min(100%, 22rem); }
+figure > img { width: 100%; image-rendering: crisp-edges; }
 .svg-scroll {
   padding-bottom: var(--s3);
   max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); color: var(--fg);
@@ -358,6 +358,14 @@ tr.best td, tr.best th, td.best { color: var(--fg); font-weight: 600; }
   table { font-size: 0.875rem; }
   th, td { padding: var(--s2) var(--s2); min-width: 0; hyphens: manual; }
   tbody th { font-weight: 500; }
+  /* four columns on a phone: first three share a row, the note column gets its own full-width line */
+  table.last-wide, table.last-wide thead, table.last-wide tbody { display: block; }
+  table.last-wide tr { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+  table.last-wide thead tr { border-top: 0; }
+  table.last-wide tbody tr:first-child { border-top: 0; }
+  table.last-wide th, table.last-wide td { border: 0; }
+  table.last-wide thead th:last-child { display: none; }
+  table.last-wide td:last-child { grid-column: 1 / -1; padding-top: 0; color: var(--muted); }
   caption, .table-cap { padding-inline: var(--s3); }
   thead th { white-space: normal; }
   caption { padding-inline: var(--s3); }
@@ -371,7 +379,7 @@ tr.best td, tr.best th, td.best { color: var(--fg); font-weight: 600; }
 .toc-m[open] summary::after { transform: rotate(-135deg); }
 .toc-m ol, .toc-d ol { list-style: none; margin: 0; padding: 0; }
 .toc-m ol { padding-bottom: var(--s3); }
-.toc a { display: flex; align-items: center; min-height: 44px; color: var(--fg-2); text-decoration: none; }
+.toc a { text-wrap: balance; display: flex; align-items: center; min-height: 44px; color: var(--fg-2); text-decoration: none; }
 .toc a:hover { color: var(--accent); text-decoration: underline; }
 .toc-d { display: none; padding: 4px; margin: -4px; }
 .toc-d a { padding-inline: var(--s2); margin-inline: calc(var(--s2) * -1); }

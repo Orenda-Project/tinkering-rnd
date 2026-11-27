@@ -51,24 +51,24 @@
       <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
       <div><dt>Last checked</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/molde">GitHub</a></dd></div>
-      <div><dt>Read</dt><dd class="nowrap">9 min</dd></div>
+      <div><dt>Read</dt><dd class="nowrap">10 min</dd></div>
     </dl>
 <details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#what-you-can-make">What you can make</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#a-change-step-by-step">A change, step by step</a></li><li><a href="#results">Results</a></li><li><a href="#the-app-and-what-it-will-not-claim">The app, and what it will not claim</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#try-it-and-reproduce-it">Try it and reproduce it</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
   </header>
 
   <div class="prose">
-<p><strong>The short answer to the title:</strong> not yet. We ran 407 test requests, written by an AI agent (English, Roman Urdu, typos and some out-of-scope ones), through a copy of the app's generation loop running on a computer, not the installed app. The model in the downloadable app built exactly what was asked about 4 times in 10. Another 3 in 10 were roughly right, and the last 3 in 10 were the wrong app or failed our checker. It is useful today only as a quick personal tracker you can retry. We have not tested it on a phone or with real users. The model writes only MoldeScript, a small language we designed for one job, describing tracker-style apps. It cannot chat or build other kinds&nbsp;of&nbsp;app.</p>
+<p>Molde is an offline Android app for people who want a small tracker or list without installing a new app each time: a 241 MB model writes the app from a chat request. <strong>The short answer to the title is not yet.</strong> In our tests, the model in the downloadable app built exactly what was asked about 4 times in 10. Another 3 in 10 were roughly right, and the last 3 in 10 were the wrong app, nonsense, or failed our checker (the program that tests each result against the language's rules). It is useful today only as a quick personal tracker you can retry. We have not tested it on a phone or with real users. The model writes only MoldeScript, a small language we designed for one job, describing tracker-style apps. It cannot chat or build other kinds of&nbsp;app.</p>
 
-<p>Read those numbers with care. An AI agent wrote the test requests and judged the results, and the 60-request comparison below is too few to tell our two models apart. Speed is the other limit. On a laptop CPU a new app takes a median of 2.3 seconds. In the Android emulator, under heavy laptop load, a new app took a median of 166 seconds (range 53 to 409). An earlier run in the first app round gave about 100 seconds, with laptop load not recorded. We have no&nbsp;phone&nbsp;number.</p>
+<p>Read those numbers with care. An AI agent wrote and judged the tests, and the 60-request comparison below is too few to tell our two models apart. We ran the app only in an emulator, a phone simulated on a laptop. A new app takes a median of 2.3 seconds on a laptop CPU and a median of 166 seconds in the emulator under heavy load; we have not measured any&nbsp;phone.</p>
 
-<p>Here is what Molde is meant to do. You tap the chat button and type "a simple to do list". The model writes a program, one line at a time, and the app draws it. These are the first four lines of a real run, in the&nbsp;Android&nbsp;emulator:</p>
+<p>Here is what Molde is meant to do. You tap the chat button and type "a simple to do list". The model writes a program, one line at a time, and the app draws it. These are the first four lines of a real run in the&nbsp;emulator:</p>
 
 <figure>
 <img src="app-create-chat.png" alt="Android emulator chat panel. The request 'a simple to do list' is followed by 'Writing the app, 4 lines' and four lines of program text: app To do list ink; table task title text, due date optional, done bool; count of tasks where done is no, labelled open; each task where done is no, sorted by due." width="360" height="202" loading="lazy" decoding="async">
-<figcaption>Screenshot from the Android emulator: the model's first four lines for "a simple to do list".</figcaption>
+<figcaption>A small crop of an emulator screenshot: the model's first four lines for "a simple to do list".</figcaption>
 </figure>
 
-<p>You can then type "add a note field to each drink" to an existing Water app, and the app changes, keeps every drink you entered, and shows an Undo button. By design nothing leaves&nbsp;the&nbsp;device.</p>
+<p>You can then type "add a note field to each drink" to an existing Water app, and the app is designed to change, keep every drink you entered, and show an Undo button. These are design claims, not guarantees: by design nothing leaves the device&nbsp;either.</p>
 
 <div class="table-wrap">
 <div class="table-cap" aria-hidden="true">Words used in this post.</div>
@@ -79,10 +79,10 @@
 <tr><th scope="col">Word</th><th scope="col">Meaning</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Shipped model</th><td>The model in the app you can download. Training round 3.</td></tr>
+<tr><th scope="row">Shipped model</th><td>The model in the app you can download. It comes from training round 3 (a round is one cycle of improving the data and training a new version).</td></tr>
 <tr><th scope="row">Newest model</th><td>Training round 5. Not in the app yet.</td></tr>
 <tr><th scope="row">Exact</th><td>A reviewer read the request and the program and found every named feature present and working.</td></tr>
-<tr><th scope="row">Close</th><td>The right kind of app, possibly with something missing.</td></tr>
+<tr><th scope="row">Roughly right</th><td>The right kind of app, possibly with something missing.</td></tr>
 </tbody>
 </table>
 </div>
@@ -90,13 +90,13 @@
 
 <h2 id="what-you-can-make">What you can make</h2>
 
-<p>Molde suits trackers, logs, lists, planners, counters, timers, reminders, simple calculators and charts. By design it leaves out the internet, sync, messaging, camera, microphone, location, printing and heavy algorithms. The model does not always know where the limit is: 15 of our test requests asked for something the language cannot do, and the model built an app as if it could for 11 of them, refusing none. The app now catches some cases, such as messaging requests, and says what Molde cannot do. We tested only a&nbsp;few&nbsp;wordings.</p>
+<p>Molde suits trackers, logs, lists, planners, counters, timers, reminders, simple calculators and charts. By design it leaves out the internet, sync, messaging, camera, microphone, location, printing and heavy algorithms. The model does not always know where the limit is: 15 of our test requests asked for something the language cannot do, and the model built an app as if it could for 11 of them, refusing none. The app now catches some cases, such as messaging requests, and says what Molde cannot do. We tested only a few&nbsp;wordings.</p>
 
 <h2 id="how-it-works">How it works</h2>
 
-<p>Big models can write apps, but they need a server, and your request and data travel to it. We wanted private and offline, so the model must live on the device and be tiny. Ours has 270 million parameters, the numbers it learned in training, in a 241 MB file. It starts from Gemma 3 270M, a small model from Google, and we fine-tuned it, meaning we continued its training on pairs of a request and the program that answers it. The pairs are synthetic: large language models wrote them, and every program was run through our checker, which is&nbsp;explained&nbsp;below.</p>
+<p>Big models can write apps, but they need a server, and your request and data travel to it. We wanted private and offline, so the model must live on the device and be tiny. Ours has 270 million parameters, the numbers it learned in training, in a 241 MB file. It starts from Gemma 3 270M, a small model from Google, and we fine-tuned it, meaning we continued its training on pairs of a request and the program that answers it. The pairs are synthetic: large language models wrote them, and every program was run through our checker, which is explained below.</p>
 
-<p>A tiny model cannot write web code reliably. A model reads and writes pieces of text called tokens. Web code (the HTML and JSON of five early test apps) needed about five times more tokens than MoldeScript, counted with the Qwen tokenizer. So we gave the model something much smaller to write. MoldeScript is our own invention; the language, checker, renderer and decoder are all ours. Here is a longer real output of the shipped model, for "keep score for our cricket match ball by ball", in 3.4 seconds on a laptop CPU. It passes our checker. We do not claim every detail&nbsp;is&nbsp;right.</p>
+<p>A tiny model cannot write web code reliably. A model reads and writes pieces of text called tokens. Counting tokens with a stock tokenizer, the web code for five early test apps came to 5,511 and the MoldeScript for the same apps to 1,109, about five times fewer. So we gave the model something much smaller to write. MoldeScript is our own invention; the language, checker, renderer and decoder are all ours. Here is the start of a longer real output of the shipped model, for "keep score for our cricket match ball by ball", made in 3.4 seconds on a laptop CPU. The full 15-line program passes our checker; the rest are Wide, Out and Undo buttons. We do not claim every detail is&nbsp;right.</p>
 
 <pre tabindex="0"><code>app "Match Scores" ball ocean
 table ball runs num 0..6 = 0, wide bool, out bool
@@ -109,20 +109,17 @@ runs "/" wkts big
 row gap 1
   each [0, 1, 2, 3, 4, 6]
     button it tap add ball runs = it
-row gap 1
-  button "Wide" tap add ball wide = yes
-  button "Out" fill bad tap add ball out = yes
-  button "Undo" tap remove last(ball today)</code></pre>
+(excerpt: 11 of the 15 lines)</code></pre>
 
-<p>It keeps a table of balls, works out runs, wickets and overs, and draws buttons for 0, 1, 2, 3, 4 and 6 runs, Wide, Out and Undo. The model's apps are shorter and plainer than hand-written ones: our hand-written Water demo is 27 lines, and the shipped model's Water app&nbsp;is&nbsp;8.</p>
+<p>It keeps a table of balls, works out runs, wickets and overs, and draws buttons for 0, 1, 2, 3, 4 and 6 runs. The model's apps are shorter and plainer than hand-written ones: our hand-written Water demo is 27 lines, and the shipped model's Water app is&nbsp;8.</p>
 
 <h3>A program is data, not code</h3>
 
-<p>A MoldeScript program is data. It has no JavaScript, no loops except over data, and no recursion, and its formulas always finish. Our renderer, ordinary code written once, reads the program and draws the screen. The model's text is never run as code, so a bad program cannot do more than draw a&nbsp;bad&nbsp;screen.</p>
+<p>A MoldeScript program is data. It has no JavaScript, no loops except over data, lists and bounded ranges, and no recursion, and its formulas always finish. Our renderer, ordinary code written once, reads the program and draws the screen. The model's text is never run as code. That is a design claim, not a security audit: the intent is that a bad program can only draw a bad&nbsp;screen.</p>
 
 <h3>The checker and the decoder</h3>
 
-<p>A checker reads the whole program before anything is drawn, and applies the language's rules, such as "every name must be declared before use". If a new version fails, the app keeps the last good version. A decoder picks the model's next piece of text, one at a time: a grammar blocks anything that breaks the syntax, and a second rule allows only names that exist at that point. If a finished line still fails the checker, the decoder asks the model for another try at&nbsp;that&nbsp;line.</p>
+<p>A checker reads the whole program before anything is drawn, and applies the language's rules, such as "every name must be declared before use". If a new version fails, the app keeps the last good version. A decoder picks the model's next piece of text, one at a time: a grammar blocks anything that breaks the syntax, and a second rule allows only names that exist at that point. If a finished line still fails the checker, the decoder asks the model for another try at that&nbsp;line.</p>
 
 <figure>
 <div class="svg-scroll tall"><svg viewBox="0 0 340 424" role="img" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
@@ -159,11 +156,11 @@ row gap 1
 
 <h3>What protects your data, and what does not</h3>
 
-<p>Saved entries and program lines are different things. The language has no statement that deletes data, and the app compares every new program with every earlier version, so a field that disappears is hidden, not dropped. But the model can still change the program in ways you did not ask for. By our script, 8 of 119 applied edits in the shipped model rewrote a line the request did not touch; two of the eight were vague or declined requests ("clean it up", "delete everything"). That was measured only for the shipped model, which writes whole programs, through a JavaScript port of the app's rules. It changes what the app shows, not what is stored. We have not measured the rate for the newest,&nbsp;patch-writing&nbsp;model.</p>
+<p>Saved entries and program lines are different things. The language has no statement that deletes data for good (removing a row hides it and offers Undo), and the app compares every new program with every earlier version, so a field that disappears is hidden, not dropped. But the model can still change the program in ways you did not ask for. By our script, 8 of 119 applied edits in the shipped model rewrote a line the request did not touch; two of the eight were vague or declined requests ("clean it up", "delete everything"). That was measured only for the shipped model, which writes whole programs, through a JavaScript port of the app's rules. It changes what the app shows, not what is stored. We have not measured the rate for the newest, patch-writing model.</p>
 
 <h2 id="a-change-step-by-step">A change, step by step</h2>
 
-<p>Until round 4 the model rewrote the whole program for every change. It often dropped lines, and the shipped model returned the program unchanged 39% of the time, which counts as a failure. In round 5 the prompt shows numbered lines, and the model answers with a short patch. A real&nbsp;training&nbsp;example:</p>
+<p>Until round 4 the model rewrote the whole program for every change. It often dropped lines, and the shipped model returned the program unchanged 39% of the time in our failure hunt (described under Results), which counts as a failure. In round 5 the prompt shows numbered lines, and the model answers with a short patch. A real training example:</p>
 
 <pre tabindex="0"><code>Edit request: can headache log remind me at noon and 6pm
 
@@ -180,18 +177,18 @@ Answer:
 insert after 7
 + remind "Time to add headaches" at 12:00, 18:00</code></pre>
 
-<p>The answer is two lines: insert a reminder after line 7. The patch language has four operations: insert, replace, delete and move. The app applies the patch, runs the checker, compares the result with the old program, and shows what changed with an&nbsp;Undo&nbsp;button.</p>
+<p>The answer is two lines: insert a reminder after line 7. The patch language has four operations: insert, replace, delete and move. The app applies the patch, runs the checker, compares the result with the old program, and shows what changed with an Undo&nbsp;button.</p>
 
 <figure>
-<img src="app-change-undo.png" alt="Android emulator screen. A Water app is open with a chat panel below. The request 'add a note field to each drink' was answered with 'Changed in 116.1 s: adds field drink.note (text); old rows have it empty. Everything you entered is kept.' and an Undo button." width="270" height="600" loading="lazy" decoding="async">
-<figcaption>Screenshot from the Android emulator. The reply says what changed, that old rows are kept, and offers Undo. The 116.1 s is an emulator time, not a speed claim for phones.</figcaption>
+<img src="app-change-undo-crop.png" alt="Android emulator screen. A Water app is open with a chat panel below. The request 'add a note field to each drink' was answered with 'Changed in 116.1 s: adds field drink.note (text); old rows have it empty. Everything you entered is kept.' and an Undo button." width="270" height="395" loading="lazy" decoding="async">
+<figcaption>Screenshot from the emulator, with an empty band cropped away. The reply says what changed, that old rows are kept, and offers Undo. The 116.1 s is an emulator time, not a speed claim for phones.</figcaption>
 </figure>
 
 <h2 id="results">Results</h2>
 
-<p>Valid is not right. A program is valid when it passes the checker. The shipped model's programs were valid 90.6% of the time on a fixed test of 149 requests, which says nothing about whether the apps were right. So we ran the 407-request test. Of the shipped model's programs, 357 (87.7%) were valid, 150 (36.9%) were exact, and 70.8% were at least the right kind of app. For English-only requests the exact rate was 42%. For Roman Urdu (Urdu in Latin letters) and mixed requests it was 25%. Our untested guess is a data gap: translated into English, the right topic came back for 79 of those&nbsp;81&nbsp;requests.</p>
+<p>Valid is not right. A program is valid when it passes the checker. The shipped model's programs were valid 90.6% of the time on a fixed test of 149 requests, which says nothing about whether the apps were right. So we ran a 407-request test. An AI agent wrote the requests, and we ran them through a copy of the app's generation loop on a computer, not the installed app. Of the shipped model's programs, 357 (87.7%) were valid, 150 (36.9%) were exact, and 70.8% were at least the right kind of app. For English-only requests the exact rate was 42%. For Roman Urdu (Urdu in Latin letters) and mixed requests it was 25%. Our untested guess is a data gap: translated into English, the right topic came back for 79 of those 81&nbsp;requests.</p>
 
-<p>To compare the shipped and newest models we need a few&nbsp;plain&nbsp;words.</p>
+<p>To compare the shipped and newest models we need a few plain&nbsp;words.</p>
 
 <ul>
 <li><strong>Failure hunter:</strong> the AI agent that wrote the 407 requests and labelled the shipped model's results.</li>
@@ -203,24 +200,30 @@ insert after 7
 <div class="table-wrap">
 <div class="table-cap" aria-hidden="true">Shipped model against newest model.</div>
 <div class="table-scroll" role="region" aria-label="Shipped model against newest model." tabindex="0">
-<table>
+<table class="last-wide">
 <caption>Shipped model against newest model.</caption>
 <thead>
 <tr><th scope="col">Test</th><th scope="col">Shipped</th><th scope="col">Newest</th><th scope="col">Takeaway</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Exact builds, of 60</th><td>21 and 22</td><td>28 and 26</td><td>Builder's and critic's labels, same 60. Too few to tell the models apart.</td></tr>
-<tr><th scope="row">Wrong builds, of 60</th><td>18</td><td>11</td><td>Critic's labels, same 60. Also too few to separate.</td></tr>
-<tr><th scope="row">Small changes right, of 40</th><td>14</td><td>25</td><td>Shipped scored through the app, newest in a plain test: not like for like.</td></tr>
-<tr><th scope="row">Change steps on long programs, of 82</th><td>3</td><td>30</td><td>Same mismatch of tests. Points the same way, size unknown.</td></tr>
+<tr><th scope="row">Exact builds, of 60 (both labellers)</th><td>21 and 22</td><td>28 and 26</td><td>Too few to separate</td></tr>
+<tr><th scope="row">Wrong builds, of 60 (critic)</th><td>18</td><td>11</td><td>Stronger signal, still thin</td></tr>
+<tr><th scope="row">Small changes, of 40, through the app</th><td>14</td><td>not reported</td><td>No <span class="nowrap">like-for</span>-like pair</td></tr>
+<tr><th scope="row">Small changes, of 40, plain test</th><td>not reported</td><td>25</td><td>No <span class="nowrap">like-for</span>-like pair</td></tr>
+<tr><th scope="row"><span class="nowrap">Long-program</span> change steps, of 82, through the app</th><td>3</td><td>not reported</td><td>No <span class="nowrap">like-for</span>-like pair</td></tr>
+<tr><th scope="row"><span class="nowrap">Long-program</span> change steps, of 82, plain test</th><td>not reported</td><td>30</td><td>No <span class="nowrap">like-for</span>-like pair</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
-<p>Within round 5, in the same plain test, a version that wrote patches got 29 of 40 small changes and a version that rewrote whole programs got 22. Of the candidates we labelled on new apps, the newest had the most exact builds and the fewest wrong ones; other candidates were not labelled on&nbsp;new&nbsp;apps.</p>
+<p>The reports give no like-for-like comparison of the two models on changes, so we claim no gap. Within round 5, in the same plain test, a version that wrote patches got 29 of 40 small changes and a version that rewrote whole programs got 22. The round 5 report calls fewer wrong builds (11 against 18) the signal that holds, but with 60 requests it is still thin. Of the four round 5 runs we labelled on new apps, the newest had the most exact builds and the fewest wrong ones; other round 5 runs were not labelled on new&nbsp;apps.</p>
 
-<p>Our bar was 60% exact, 36 of 60. The newest model reached 26 to 28 (43 to 47%), so the bar was not met. Seven of its 11 wrong builds fail to load&nbsp;at&nbsp;all.</p>
+<p>Our bar was 60% exact, 36 of 60. The newest model reached 26 to 28 (43 to 47%), so the bar was not met. Seven of its 11 wrong builds fail to load at&nbsp;all.</p>
+
+<h3>Speed</h3>
+
+<p>On a laptop CPU the shipped model takes a median of 2.3 seconds per new app. In the emulator, under heavy laptop load, a new app took a median of 166 seconds (range 53 to 409). An earlier run in the first app round gave about 100 seconds, with laptop load not recorded. The plan's goal was a full app in 5 seconds or less on a target phone, and we are nowhere near showing&nbsp;that.</p>
 
 <h3>What still fails</h3>
 
@@ -232,18 +235,19 @@ insert after 7
 
 <aside>
 <h3>What this does not show</h3>
-<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and no test of the newest model inside the app. The web demo draws 15 hand-written apps and runs&nbsp;no&nbsp;model.</p>
+<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and no test of the newest model inside the app. The web demo draws 15 hand-written apps and runs no&nbsp;model.</p>
 </aside>
 
 <h2 id="the-app-and-what-it-will-not-claim">The app, and what it will not claim</h2>
 
-<p>The Android app is built with Flutter and runs the model through llama.cpp, a program for running models on ordinary hardware. The whole screen is your app, with one chat button. Much of our app work was making it say only what is true. The app compares the program before and after every edit and says "Done" only when the program changed and matches the request. Otherwise it says "I did not apply this", explains why, and keeps&nbsp;your&nbsp;app.</p>
+<p>The Android app is built with Flutter and runs the model through llama.cpp, a program for running models on ordinary hardware. The whole screen is your app, with one chat button. Much of our app work was making it say only what is true. The app compares the program before and after every edit and says "Done" only when the program changed and matches the request. Otherwise it says "I did not apply this", explains why, and keeps your&nbsp;app.</p>
 
-<p>That rule came from failures. An independent critic found that an earlier build answered "add a weekly total of all spending" with "Done in 118.8 s: Added a chart", which was not what was asked. The next version compares before and after, and holds a change that does&nbsp;not&nbsp;match.</p>
+<p>That rule came from failures. An independent critic found that an earlier build answered "add a weekly total of all spending" with "Done in 118.8 s: Added a chart", which was not what was asked. The next version compares before and after, and holds a change that does not&nbsp;match.</p>
 
 <h2 id="what-we-would-do-next">What we would do next</h2>
 
 <ol>
+<li>Build a human-labelled test set of at least 50 requests, so the numbers no longer rest on AI judges.</li>
 <li>Publish the newest model, run it in the app, and measure speed on a real phone.</li>
 <li>Fix the load failures.</li>
 <li>Run a larger blind comparison of new apps, 200 or more requests with a second labeller.</li>
@@ -261,15 +265,15 @@ insert after 7
 <tr><th scope="col">What</th><th scope="col">Which</th><th scope="col">Where</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">Shipped model</th><td>Round 3</td><td>In the v0.6.6 pre-release APK (debug build, arm64)</td></tr>
-<tr><th scope="row">Newest model</th><td>Round 5</td><td>Support in the 0.7.0-dev source only; model not published</td></tr>
+<tr><th scope="row">Shipped model</th><td>Round 3</td><td>Debug APK from the v0.6.6 <span class="nowrap">pre-release</span></td></tr>
+<tr><th scope="row">Newest model</th><td>Round 5</td><td>Source on branch <span class="nowrap">phase-5</span>-app, version <span class="nowrap">0.7.0-dev</span>; model not published</td></tr>
 <tr><th scope="row">Training data</th><td>Versions 1 to 4.1</td><td>Hugging Face</td></tr>
 </tbody>
 </table>
 </div>
 </div>
 
-<p>Support for the newest model has been tested only with scripted pages and a fake model, not the real&nbsp;model&nbsp;file.</p>
+<p>Support for the newest model has been tested only with scripted pages and a fake model, not the real model&nbsp;file.</p>
 
 <ul>
 <li>Code, language and app: <a href="https://github.com/Orenda-Project/molde">github.com/<wbr>Orenda-Project/<wbr>molde</a>⁠.</li>
@@ -279,11 +283,11 @@ insert after 7
 <li>Train your own: <a href="https://github.com/Orenda-Project/molde/blob/main/TRAINING.md">TRAINING.md</a>⁠. A free Colab T4 is enough for the 270M model.</li>
 </ul>
 
-<p>Licence: code and language Apache-2.0; model weights follow Google's Gemma Terms of Use; data CC&nbsp;BY&nbsp;4.0.</p>
+<p>Licence: code and language Apache-2.0; model weights follow Google's Gemma Terms of Use; data CC BY&nbsp;4.0.</p>
 
 <h2 id="what-we-would-like-feedback-on">What we would like feedback on</h2>
 
-<p>Our hardest open problem is editing an existing file without dropping the parts the model was not asked to touch. Patches on numbered lines helped on our edit tests. If you have got a small model to edit existing text reliably, we would like to&nbsp;hear&nbsp;how.</p>
+<p>Our hardest open problem is editing an existing file without dropping the parts the model was not asked to touch. Patches on numbered lines helped on our edit tests. If you have got a small model to edit existing text reliably, we would like to hear&nbsp;how.</p>
   </div>
 </article>
 </main>

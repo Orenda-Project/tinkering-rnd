@@ -99,23 +99,32 @@ function processBody(html, postDir) {
     if (src && !/\bwidth=/.test(a) && !/^https?:/.test(src[1])) {
       const f = [path.join(postDir, src[1]), path.join(IMG, src[1])].find((p) => fs.existsSync(p));
       const s = f && imageSize(f);
-      if (s) a += ` width="${s.w}" height="${s.h}"`;
+      if (s) { a += ` width="${s.w}" height="${s.h}"`; if (s.w < 700 && !/\bstyle=/.test(a)) a += ` style="max-width:min(100%,${Math.round(s.w * 1.5)}px)"`; }
     }
     return `<img${a.replace(/\s+$/, '')}>`;
   });
   // links: no line break between a link and the punctuation after it; URL-like link text may break after slashes
   html = html.replace(/<a\b([^>]*)>([^<]*)<\/a>([.,;:!?)])/g, (all, at, txt, punct) => `<a${at}>${txt.includes('/') ? txt.replace(/\//g, '/<wbr>') : txt}</a>\u2060${punct}`);
   html = html.replace(/<a\b([^>]*)>([^<]*\/[^<]*)<\/a>(?!\u2060)/g, (all, at, txt) => txt.includes('<wbr>') ? all : `<a${at}>${txt.replace(/\//g, '/<wbr>')}</a>`);
-  // paragraphs: keep the last three words together so the last line is never one or two words
+  // paragraphs: glue the last two words (only when they are short) so the last line is never one word
   html = html.replace(/<p>([\s\S]*?)<\/p>/g, (all, inner) => {
     const i = inner.lastIndexOf('>') + 1;
     const head = inner.slice(0, i), tail = inner.slice(i);
     const w = tail.trim().split(/ +/);
-    if (w.length < 4 || w.slice(-3).join(' ').length > 30 || /&nbsp;|\u00a0/.test(tail.slice(-30))) return all;
-    return `<p>${head}${tail.replace(/ +([^ ]+) +([^ ]+)\s*$/, '&nbsp;$1&nbsp;$2')}</p>`;
+    if (w.length < 4 || w.slice(-2).join(' ').length > 14 || /&nbsp;|\u00a0/.test(tail.slice(-20))) return all;
+    return `<p>${head}${tail.replace(/ +([^ ]+)\s*$/, '&nbsp;$1')}</p>`;
   });
+  // table cells: keep hyphenated tokens like pre-release and 0.7.0-dev on one line
+  html = html.replace(/(<(?:td|th)\b[^>]*>)([\s\S]*?)(<\/(?:td|th)>)/g, (all, o, inner, c) =>
+    o + inner.split(/(<[^>]+>)/).map((seg) => seg.startsWith('<') ? seg : seg.replace(/[\w.]+-[\w.]+/g, (t) => (t.length <= 16 ? `<span class="nowrap">${t}</span>` : t))).join('') + c);
   // keyboard-scrollable code blocks
   html = html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/g, '<pre tabindex="0"$1>');
+  // four-column tables: the last (note) column gets more width on phones
+  html = html.replace(/<table\b([^>]*)>([\s\S]*?)<\/table>/g, (all, at, rest) => {
+    const th = (/<thead[\s\S]*?<\/thead>/.exec(rest) || [''])[0];
+    const n = (th.match(/<th\b/g) || []).length;
+    return n === 4 && !/class=/.test(at) ? `<table${at} class="last-wide">${rest}</table>` : all;
+  });
   // tables with a header row: label every body cell so phones can show stacked cards
   html = html.replace(/<table\b[\s\S]*?<\/table>/g, (t) => {
     const head = /<thead[\s\S]*?<tr[^>]*>([\s\S]*?)<\/tr>/.exec(t);
