@@ -80,7 +80,7 @@
 </thead>
 <tbody>
 <tr><th scope="row">Shipped model</th><td>The model in the app you can download. It comes from training round 3 (a round is one cycle of improving the data and training a new version).</td></tr>
-<tr><th scope="row">Newest model</th><td>Training round 5. Not in the downloadable app; tried once in a test build.</td></tr>
+<tr><th scope="row">Newest model</th><td>Training round 5. Not in the downloadable app; tried in two test setups, an emulator and a laptop harness.</td></tr>
 <tr><th scope="row">Exact</th><td>A reviewer read the request and the program and found every named feature present and working.</td></tr>
 <tr><th scope="row">Roughly right</th><td>The right kind of app, possibly with something missing.</td></tr>
 </tbody>
@@ -233,7 +233,7 @@ insert after 7
 
 <aside>
 <h3>What this does not show</h3>
-<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and only one small test of the newest model inside the app, described above. The web demo draws 15 hand-written apps and runs no&nbsp;model.</p>
+<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and only two small tests of the newest model inside the app, one on an emulator and one in a laptop harness, described above. The web demo draws 15 hand-written apps and runs no&nbsp;model.</p>
 </aside>
 
 <h2 id="the-app-and-what-it-will-not-claim">The app, and what it will not claim</h2>
@@ -244,7 +244,9 @@ insert after 7
 
 <h3>First test of the newest model inside the app</h3>
 
-<p>An independent critic agent ran the newest model and the shipped model in the same app build (0.7.0-dev) on the emulator, on the same requests, while the machine's load average ran from 5 to 44, so times depend on load. Of 12 edit requests, 5 were answered instantly by the app's built-in shortcuts, the same for both models, and 7 reached the model. On those 7, the newest model applied 0 edits and the shipped model applied 0. For the newest model, 3 programs failed the app's checks, 2 showed no visible change and 2 were stuck calls that the app restarted. Every failure left the app unchanged and the reply said so: neither model claimed a false "Done". On 8 new apps, each model built 5 and stopped honestly on 3, and the newest model's apps were somewhat richer. This is one small test on an emulator, not a phone. It means the plain-test numbers show the newest model's answers are right more often, not yet that the app applies them. The critic's ruling was a split: no edit gain, but nothing&nbsp;worse.</p>
+<p>An independent critic agent ran the newest model and the shipped model in the same app build (0.7.0-dev) on the emulator, on the same requests, while the machine's load average ran from 5 to 44, so times depend on load. Of 12 edit requests, 5 were answered instantly by the app's built-in shortcuts, the same for both models, and 7 reached the model. On those 7, the newest model applied 0 edits and the shipped model applied 0. For the newest model, 3 programs failed the app's checks, 2 showed no visible change and 2 were stuck calls that the app restarted. Every failure left the app unchanged and the reply said so: neither model claimed a false "Done". On 8 new apps, each model built 5 and stopped honestly on 3, and the newest model's apps were somewhat richer. This is one small test on an emulator, not a phone. In it, the plain-test edit gains did not show up as applied edits. The critic's ruling was a split: no edit gain, but nothing&nbsp;worse.</p>
+
+<p>We then ran both models through the app's real controller and real checker on the same 40 small changes, both starting from a greedy first try (the shipped model resamples if its first answer fails), on a laptop CPU under load (average 5 to 7.5), one run each. This was not an emulator and not a phone. The app handled 22 of the changes directly, with no model call, and got all 22 right for both models. Of the 17 sent to the model, the shipped model got 3 right and applied, and the newest model 10. In total the app applied and got right 25 of 40 for the shipped model and 32 of 40 for the newest. Before we fixed two app bugs the newest scored 28, because app guards refused four good answers. So in this laptop test the app does apply more of the newest model's edits. But on the critic's 7 long-app edits, judged by reading each change, the shipped model got 0 (three were applied wrongly, with a "Done" message) and the newest got 1, half of what was asked, so long-app edits still mostly fail, and neither model has run on a phone. The emulator stalls were the app's fault: an edit is one silent call, and Android abandons any single native call after 6 minutes, so the app now shows progress and allows a longer cap. That fix is not yet verified on a&nbsp;device.</p>
 
 <h2 id="what-we-would-do-next">What we would do next</h2>
 
