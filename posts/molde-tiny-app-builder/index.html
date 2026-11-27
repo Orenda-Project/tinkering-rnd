@@ -59,7 +59,7 @@
   <div class="prose">
 <p>Molde is an offline Android app for people who want a small tracker or list without installing a new app each time: a 241 MB model writes the app from a chat request. <strong>The short answer to the title is not yet.</strong> In our tests, the model in the downloadable app built exactly what was asked about 4 times in 10. Another 3 in 10 were roughly right, and the last 3 in 10 were the wrong app, nonsense, or failed our checker (the program that tests each result against the language's rules). It is useful today only as a quick personal tracker you can retry. We have not tested it on a phone or with real users. The model writes only MoldeScript, a small language we designed for one job, describing tracker-style apps. It cannot chat or build other kinds of&nbsp;app.</p>
 
-<p>Read those numbers with care. An AI agent wrote and judged the tests, and the 60-request comparison below is too few to tell our two models apart. We ran the app only in an emulator, a phone simulated on a laptop. A new app takes a median of 2.3 seconds on a laptop CPU and a median of 166 seconds in the emulator under heavy load; we have not measured any&nbsp;phone.</p>
+<p>Read those numbers with care. An AI agent wrote and judged the tests, and the 60-request comparison below is too few to tell our two models apart on exact builds, and only a thin signal on wrong ones. We ran the app only in an emulator, a phone simulated on a laptop. A new app takes a median of 2.3 seconds on a laptop CPU and a median of 166 seconds in the emulator under heavy load; we have not measured any&nbsp;phone.</p>
 
 <p>Here is what Molde is meant to do. You tap the chat button and type "a simple to do list". The model writes a program, one line at a time, and the app draws it. These are the first four lines of a real run in the&nbsp;emulator:</p>
 
@@ -96,7 +96,7 @@
 
 <p>Big models can write apps, but they need a server, and your request and data travel to it. We wanted private and offline, so the model must live on the device and be tiny. Ours has 270 million parameters, the numbers it learned in training, in a 241 MB file. It starts from Gemma 3 270M, a small model from Google, and we fine-tuned it, meaning we continued its training on pairs of a request and the program that answers it. The pairs are synthetic: large language models wrote them, and every program was run through our checker, which is explained below.</p>
 
-<p>A tiny model cannot write web code reliably. A model reads and writes pieces of text called tokens. Counting tokens with the Qwen3.5-2B tokenizer (Gemma's own tokenizer was not used for this count), the web code for five early test apps came to 5,511 and the MoldeScript for the same apps to 1,109, about five times fewer. Five apps is a small sample. So we gave the model something much smaller to write. MoldeScript is our own invention; the language, checker, renderer and decoder are all ours. Here is the start of a longer real output of the shipped model, for "keep score for our cricket match ball by ball", made in 3.4 seconds on a laptop CPU. The full 15-line program passes our checker; the rest are Wide, Out and Undo buttons. We do not claim every detail is&nbsp;right.</p>
+<p>A tiny model cannot write web code reliably. A model reads and writes pieces of text called tokens. Counting tokens with the Qwen3.5-2B tokenizer (Gemma's own tokenizer was not used for this count), the web code for five early test apps came to 5,511 and the MoldeScript for the same apps to 1,109, about five times fewer. Five apps is a small sample. So we gave the model something much smaller to write. MoldeScript is our own invention; the language, checker, renderer and decoder are all ours. Here is the start of a longer real output of the shipped model, for "keep score for our cricket match ball by ball", made in 3.4 seconds on a laptop CPU. The full 15-line program passes our checker; the rest is a row with Wide, Out and Undo buttons. We do not claim every detail is&nbsp;right.</p>
 
 <pre tabindex="0" role="region" aria-label="Code example"><code>app "Match Scores" ball ocean
 table ball runs num 0..6 = 0, wide bool, out bool
@@ -160,7 +160,7 @@ row gap 1
 
 <h2 id="a-change-step-by-step">A change, step by step</h2>
 
-<p>Until round 4 the model rewrote the whole program for every change. It often dropped lines, and the shipped model returned the program unchanged 39% of the time in our failure hunt, a test in which an AI agent wrote 407 new requests and labelled the results (described under Results), which counts as a failure. In round 5 the prompt shows numbered lines, and the model answers with a short patch. A real training example:</p>
+<p>Until round 4 the model rewrote the whole program for every change. It often dropped lines, and the shipped model returned the program unchanged 39% of the time in our failure hunt, a test in which an AI agent wrote 407 new requests to build apps plus 148 chains of change requests and labelled the results (described under Results). That figure is for 321 scored change steps from the chains, not for the 407 new apps, and it counts as a failure. In round 5 the prompt shows numbered lines, and the model answers with a short patch. A real training example:</p>
 
 <pre tabindex="0" role="region" aria-label="Code example"><code>Edit request: can headache log remind me at noon and 6pm
 
@@ -191,7 +191,7 @@ insert after 7
 <p>To compare the shipped and newest models we need a few plain&nbsp;words.</p>
 
 <ul>
-<li><strong>Failure hunter:</strong> the AI agent that wrote the 407 requests and labelled the shipped model's results.</li>
+<li><strong>Failure hunter:</strong> the AI agent that wrote the 407 requests to build apps and 148 chains of change requests, and labelled the shipped model's results.</li>
 <li><strong>Builder and critic:</strong> for a random 60 of the 407, a builder agent (which trained and ran the models) and an independent critic agent (which labelled blind) each labelled both models. They agreed on 80 to 92% of requests.</li>
 <li><strong>Plain test:</strong> we run the model on each request with no app rules around it.</li>
 <li><strong>Change step:</strong> one change request applied to an app. Long programs are 40 to 89 lines.</li>
@@ -207,7 +207,7 @@ insert after 7
 </thead>
 <tbody>
 <tr><th scope="row">Exact builds, of 60 (both labellers)</th><td>21 and 22</td><td>28 and 26</td><td>Too few to separate</td></tr>
-<tr><th scope="row">Wrong builds, of 60 (critic)</th><td>18</td><td>11</td><td>Stronger signal, still thin</td></tr>
+<tr><th scope="row">Wrong builds, of 60 (critic)</th><td>18</td><td>11</td><td>Held for both labellers; thin</td></tr>
 <tr><th scope="row">Small changes right, of 40 (plain test)</th><td>14</td><td>25</td><td>Newest right more often</td></tr>
 <tr><th scope="row"><span class="nowrap">Long-program</span> change steps right, of 82 (plain test)</th><td>3</td><td>30</td><td>Newest right more often</td></tr>
 </tbody>
@@ -215,18 +215,18 @@ insert after 7
 </div>
 </div>
 
-<p>Both models were scored by the same scorer, with no app rules, but each was prompted in its own format: the shipped model rewrites the whole program, while the newest is given numbered lines and writes edit instructions. These numbers do not include the app's own safety rules, so they show how often the model's answer is right, not what a user sees. An earlier measurement through a JavaScript port of the app (the failure hunt) gave lower numbers for the shipped model, for example 26 of 296 change steps against 43 in the plain test on the same steps. The two protocols must not be mixed. Within round 5, in the same plain test, a version that wrote patches got 29 of 40 small changes and a version that rewrote whole programs got 22. The round 5 report calls fewer wrong builds (11 against 18) the signal that holds, but with 60 requests it is still thin. Of the four round 5 checkpoints we labelled on new apps, the newest had the most exact builds and the fewest wrong ones; other round 5 runs were not labelled on new&nbsp;apps.</p>
+<p>Both models were scored by the same scorer, with no app rules, but each was prompted in its own format: the shipped model rewrites the whole program, while the newest is given numbered lines and writes edit instructions. These numbers do not include the app's own safety rules, so they show how often the model's answer is right, not what a user sees. An earlier measurement through a JavaScript port of the app (the failure hunt) gave lower numbers for the shipped model, for example 26 of 296 change steps against 43 in the plain test on the same steps. The two protocols must not be mixed. Within round 5, in the same plain test, an earlier round 5 version that wrote patches got 29 of 40 small changes and a version that rewrote whole programs got 22. Exact builds are within noise, but the round 5 report calls fewer wrong builds (11 against 18) the signal that holds: it was the one difference that held across both labellers, still a small sample. Of the five round 5 checkpoints the builder labelled on new apps (four also labelled by the critic), the newest had the most exact builds and the fewest wrong ones; other round 5 runs were not labelled on new&nbsp;apps.</p>
 
 <p>Our bar was 60% exact, 36 of 60. The newest model reached 26 to 28 (43 to 47%), so the bar was not met. Seven of its 11 wrong builds fail to load at&nbsp;all.</p>
 
 <h3>Speed</h3>
 
-<p>On a laptop CPU the shipped model takes a median of 2.3 seconds per new app. In the emulator, under heavy laptop load, a new app took a median of 166 seconds over 15 requests (range 53 to 409). An earlier run in the first app round gave about 100 seconds, with laptop load not recorded. The plan's goal was a full app in 5 seconds or less on a target phone; we have no phone measurement to show against&nbsp;it.</p>
+<p>On a laptop CPU the shipped model takes a median of 2.3 seconds per new app. In the emulator, under heavy laptop load, a new app took a median of 166 seconds over 15 requests, of which 13 built (range 53 to 409). An earlier run in the first app round gave about 100 seconds, with laptop load not recorded. The plan's goal was a full app in 5 seconds or less on a target phone; we have no phone measurement to show against&nbsp;it.</p>
 
 <h3>What still fails</h3>
 
 <ul>
-<li>About 12% of the shipped model's new programs fail the checker (50 of 407). The decoder steers the model line by line, but the checker also tests things the decoder does not guarantee, such as types, duplicate names and required fields.</li>
+<li>About 12% of the shipped model's new programs fail the checker (50 of 407). The decoder steers the model line by line, but the checker also tests things the decoder does not guarantee, such as types, duplicate names and required fields, and sometimes the small model loops into long garbage.</li>
 <li>62 of the 407 pass the checker but contain nonsense formulas, such as a label that says "per week" on a per-night average.</li>
 <li>The apps are plain: the shipped model's programs have a median 0.32 of the line count of our hand-written demos.</li>
 </ul>
