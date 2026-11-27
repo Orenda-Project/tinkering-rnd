@@ -51,7 +51,7 @@
       <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
       <div><dt>Last checked</dt><dd><time datetime="2026-11-28">28 Nov 2026</time></dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/molde">GitHub</a></dd></div>
-      <div><dt>Read</dt><dd class="nowrap">10 min</dd></div><div><dt>Published</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div>
+      <div><dt>Read</dt><dd class="nowrap">11 min</dd></div><div><dt>Published</dt><dd><time datetime="2026-11-27">27 Nov 2026</time></dd></div>
     </dl>
 <details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#what-you-can-make">What you can make</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#a-change-step-by-step">A change, step by step</a></li><li><a href="#results">Results</a></li><li><a href="#the-app-and-what-it-will-not-claim">The app, and what it will not claim</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#try-it-and-reproduce-it">Try it and reproduce it</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
   </header>
@@ -80,7 +80,7 @@
 </thead>
 <tbody>
 <tr><th scope="row">Shipped model</th><td>The model in the app you can download. It comes from training round 3 (a round is one cycle of improving the data and training a new version).</td></tr>
-<tr><th scope="row">Newest model</th><td>Training round 5. Not in the app yet.</td></tr>
+<tr><th scope="row">Newest model</th><td>Training round 5. Not in the downloadable app; tried once in a test build.</td></tr>
 <tr><th scope="row">Exact</th><td>A reviewer read the request and the program and found every named feature present and working.</td></tr>
 <tr><th scope="row">Roughly right</th><td>The right kind of app, possibly with something missing.</td></tr>
 </tbody>
@@ -208,8 +208,8 @@ insert after 7
 <tbody>
 <tr><th scope="row">Exact builds, of 60 (both labellers)</th><td>21 and 22</td><td>28 and 26</td><td>Too few to separate</td></tr>
 <tr><th scope="row">Wrong builds, of 60 (critic)</th><td>18</td><td>11</td><td>Held for both labellers; thin</td></tr>
-<tr><th scope="row">Small changes right, of 40 (plain test)</th><td>14</td><td>25</td><td>Newest right more often</td></tr>
-<tr><th scope="row"><span class="nowrap">Long-program</span> change steps right, of 82 (plain test)</th><td>3</td><td>30</td><td>Newest right more often</td></tr>
+<tr><th scope="row">Small changes right, of 40 (plain test)</th><td>14</td><td>25</td><td>Newest more often right, plain test</td></tr>
+<tr><th scope="row"><span class="nowrap">Long-program</span> change steps right, of 82 (plain test)</th><td>3</td><td>30</td><td>Newest more often right, plain test</td></tr>
 </tbody>
 </table>
 </div>
@@ -233,7 +233,7 @@ insert after 7
 
 <aside>
 <h3>What this does not show</h3>
-<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and no test of the newest model inside the app. The web demo draws 15 hand-written apps and runs no&nbsp;model.</p>
+<p>All quality numbers come from AI agents, and the agent that hunted for failures also wrote the test set. We have no results from real users, no phone measurements, and only one small test of the newest model inside the app, described above. The web demo draws 15 hand-written apps and runs no&nbsp;model.</p>
 </aside>
 
 <h2 id="the-app-and-what-it-will-not-claim">The app, and what it will not claim</h2>
@@ -242,10 +242,15 @@ insert after 7
 
 <p>That rule came from failures. An independent critic found that an earlier build answered "add a weekly total of all spending" with "Done in 118.8 s: Added a chart", which was not what was asked. The next version compares before and after, and holds a change that does not&nbsp;match.</p>
 
+<h3>First test of the newest model inside the app</h3>
+
+<p>An independent critic agent ran the newest model and the shipped model in the same app build (0.7.0-dev) on the emulator, on the same requests, while the machine's load average ran from 5 to 44, so times depend on load. Of 12 edit requests, 5 were answered instantly by the app's built-in shortcuts, the same for both models, and 7 reached the model. On those 7, the newest model applied 0 edits and the shipped model applied 0. For the newest model, 3 programs failed the app's checks, 2 showed no visible change and 2 were stuck calls that the app restarted. Every failure left the app unchanged and the reply said so: neither model claimed a false "Done". On 8 new apps, each model built 5 and stopped honestly on 3, and the newest model's apps were somewhat richer. This is one small test on an emulator, not a phone. It means the plain-test numbers show the newest model's answers are right more often, not yet that the app applies them. The critic's ruling was a split: no edit gain, but nothing&nbsp;worse.</p>
+
 <h2 id="what-we-would-do-next">What we would do next</h2>
 
 <ol>
 <li>Build a human-labelled test set of at least 50 requests, so the numbers no longer rest on AI judges.</li>
+<li>Re-run the 7 model edits on a quiet machine, give edits in the new format a progress line or a longer no-progress limit, and log the raw edit-instruction answers that failed the checks.</li>
 <li>Publish the newest model, run it in the app, and measure speed on a real phone.</li>
 <li>Fix the load failures.</li>
 <li>Run a larger blind comparison of new apps, 200 or more requests with a second labeller.</li>
@@ -271,7 +276,7 @@ insert after 7
 </div>
 </div>
 
-<p>Support for the newest model has been tested only with scripted pages and a fake model, not the real model&nbsp;file.</p>
+<p>Support for the newest model was first tested with scripted pages and a fake model, and then once with the real model file in the emulator (see the app&nbsp;section).</p>
 
 <ul>
 <li>Code, language and app: <a href="https://github.com/Orenda-Project/molde">github.com/<wbr>Orenda-Project/<wbr>molde</a>⁠.</li>
