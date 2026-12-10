@@ -5,9 +5,17 @@
   <link href="https://orenda-project.github.io/tinkering-rnd/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://orenda-project.github.io/tinkering-rnd/" rel="alternate" type="text/html"/>
   <id>https://orenda-project.github.io/tinkering-rnd/</id>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Kamal and the Orenda Project</name></author>
 <!-- ENTRIES:START -->
+  <entry>
+    <title>13 text-to-speech models, judged by ear: which can say a phonics sound?</title>
+    <link href="https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/" rel="alternate" type="text/html"/>
+    <id>https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/</id>
+    <published>2026-12-10T00:00:00Z</published>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>We tested 13 text-to-speech models on 46 phonics sounds. One listener approved a take for 33 of 46 British-set sounds; machine critics failed and the American set is unreviewed.</summary>
+  </entry>
   <entry>
     <title>Molde: can a 241 MB offline model write small phone apps?</title>
     <link href="https://orenda-project.github.io/tinkering-rnd/posts/molde-tiny-app-builder/" rel="alternate" type="text/html"/>

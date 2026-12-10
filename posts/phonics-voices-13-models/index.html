@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 text-to-speech models, judged by ear: which can say a phonics sound? | Orenda Tinkering R&amp;D</title>
+<meta name="description" content="We tested 13 text-to-speech models on 46 phonics sounds. One listener approved a take for 33 of 46 British-set sounds; machine critics failed and the American set is unreviewed.">
+<link rel="canonical" href="https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Orenda Tinkering R&amp;D" href="../../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Orenda Tinkering R&amp;D">
+<meta property="og:title" content="13 text-to-speech models, judged by ear: which can say a phonics sound?">
+<meta property="og:description" content="We tested 13 text-to-speech models on 46 phonics sounds. One listener approved a take for 33 of 46 British-set sounds; machine critics failed and the American set is unreviewed.">
+<meta property="og:url" content="https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/">
+<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="13 text-to-speech models, judged by ear: which can say a phonics sound?">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"13 text-to-speech models, judged by ear: which can say a phonics sound?","description":"We tested 13 text-to-speech models on 46 phonics sounds. One listener approved a take for 33 of 46 British-set sounds; machine critics failed and the American set is unreviewed.","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/"}</script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Orenda Tinkering R&amp;D</a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../" aria-current="page">Posts</a>
+      <a href="../../about/">About</a>
+      <a href="../../feed.xml">Feed</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap post-main">
+<article class="post">
+<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></nav>
+  <header class="post-head">
+    <p class="crumb"><a href="../../">All posts</a></p>
+    <h1>13 text-to-speech models, judged by ear: which can say a phonics sound?</h1>
+    <dl class="status" aria-label="Status of this work">
+      <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="2026-12-10">10 Dec 2026</time></dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/oyekamal/Phonics-gemini">GitHub</a></dd></div>
+      <div><dt>Read</dt><dd class="nowrap">17 min</dd></div>
+    </dl>
+<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
+  </header>
+
+  <div class="prose">
+<p>We are the Orenda Project tinkering team, and Kamal runs this project. We asked 13 text-to-speech (TTS) models to say single phonics sounds, such as "mmm" or a short "o", with as little extra vowel as possible and no letter name. The short answer: on the British-woman set, Kamal listened and approved at least one take for 33 of 46 sounds. Chatterbox supplied the approved take for 19 of them. Our starting voice, Kokoro, supplied none on this set. Twelve sounds need a small fix, and no take we offered for the sound "l" was&nbsp;approved.</p>
+
+<p>One person judged, and he could see each take's model name while he marked it, so it was not a blind test. We do not know how many of the 1,012 British takes he played, and models were given different numbers of spelling options, so a model with more options had more chances. The American-woman set has had no human review at all. Five kinds of machine critic could not judge these sounds, so no computer has checked anything here either. A fix round for the 12 sounds is in progress and has no result&nbsp;yet.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">At a glance.</div>
+<div class="table-scroll" role="region" aria-label="At a glance." tabindex="0">
+<table>
+<caption>At a glance.</caption>
+<thead>
+<tr><th scope="col">Question</th><th scope="col">Answer</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">What was tested</th><td>13 TTS models, 46 phonics sounds, one <span class="nowrap">British-woman</span> voice set and one <span class="nowrap">American-woman</span> set</td></tr>
+<tr><th scope="row">Who judged</th><td>Kamal, on the British set only, who saw model names while marking</td></tr>
+<tr><th scope="row">Result, British set</th><td>33 sounds with an approved take, 12 needing a small fix, 1 with no entry (aw/au)</td></tr>
+<tr><th scope="row">Counted wins</th><td>Chatterbox 19 sounds, Fish <span class="nowrap">S2-Pro</span> 4, IndexTTS2 4, <span class="nowrap">F5-TTS</span> 3, others 1 or 2</td></tr>
+<tr><th scope="row">Not reviewed</th><td>The American set; children's ears; the 12 fixes</td></tr>
+<tr><th scope="row">Licences</th><td>Four models with MIT, Apache or <span class="nowrap">CC-BY</span> licences cover 22 of the 33 approved sounds; the other 11 need models with <span class="nowrap">non-commercial</span> or conditional licences</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<figure id="fig-wins">
+<div class="svg-scroll tall">
+<svg viewBox="0 0 380 490" role="img" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans)">
+<title>Sounds with at least one approved take, by model, British set</title>
+<desc>Horizontal bars out of 46 sounds. Chatterbox 19, Fish S2-Pro 4, IndexTTS2 4, F5-TTS 3, CosyVoice3 2, Higgs Audio v2 1, Parler-TTS 1, Kyutai TTS 1, Kokoro 0, Zonos 0, Dia2 0. Solid bars are models with open licences (Chatterbox, CosyVoice3, Parler-TTS, Kyutai TTS); hatched bars are models with non-commercial or conditional licences (Fish S2-Pro, IndexTTS2, F5-TTS, Higgs Audio v2). StyleTTS2 and VibeVoice-Realtime were not judged because they are in the American set only.</desc>
+<defs><pattern id="winhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--surface)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--accent)" stroke-width="2.5"/></pattern></defs>
+<text x="4" y="22" fill="var(--fg)" font-size="15.5" font-weight="600">Sounds with at least one approved take,</text>
+<text x="4" y="42" fill="var(--fg)" font-size="15.5" font-weight="600">by model (British set, 46 sounds)</text>
+<rect x="4" y="59" width="18" height="14" rx="3" fill="var(--accent)"/><text x="30" y="72" fill="var(--fg)" font-size="14.5">Open licence (MIT, Apache-2.0, CC-BY)</text>
+<rect x="4" y="83" width="18" height="14" rx="3" fill="url(#winhatch)" stroke="var(--accent)" stroke-width="1.5"/><text x="30" y="96" fill="var(--fg)" font-size="14.5">Non-commercial or conditional licence</text>
+<text x="336" y="116" text-anchor="end" fill="var(--fg-2)" font-size="14.5">all 46</text>
+<line x1="336" x2="336" y1="124" y2="428" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="128" x2="128" y1="124" y2="428" stroke="var(--fg-2)" stroke-width="1"/>
+<text x="4" y="143" fill="var(--fg)" font-size="14.5">Chatterbox</text>
+<rect x="128" y="131" width="85.9" height="14" rx="3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Chatterbox: 19 approved sounds</title></rect>
+<text x="221.9" y="143" fill="var(--fg)" font-size="14.5" font-weight="600">19</text>
+<text x="4" y="171" fill="var(--fg)" font-size="14.5">Fish S2-Pro</text>
+<rect x="128" y="159" width="18.1" height="14" rx="3" fill="url(#winhatch)" stroke="var(--accent)" stroke-width="1.5"><title>Fish S2-Pro: 4 approved sounds</title></rect>
+<text x="154.1" y="171" fill="var(--fg)" font-size="14.5" font-weight="600">4</text>
+<text x="4" y="199" fill="var(--fg)" font-size="14.5">IndexTTS2</text>
+<rect x="128" y="187" width="18.1" height="14" rx="3" fill="url(#winhatch)" stroke="var(--accent)" stroke-width="1.5"><title>IndexTTS2: 4 approved sounds</title></rect>
+<text x="154.1" y="199" fill="var(--fg)" font-size="14.5" font-weight="600">4</text>
+<text x="4" y="227" fill="var(--fg)" font-size="14.5">F5-TTS</text>
+<rect x="128" y="215" width="13.6" height="14" rx="3" fill="url(#winhatch)" stroke="var(--accent)" stroke-width="1.5"><title>F5-TTS: 3 approved sounds</title></rect>
+<text x="149.6" y="227" fill="var(--fg)" font-size="14.5" font-weight="600">3</text>
+<text x="4" y="255" fill="var(--fg)" font-size="14.5">CosyVoice3</text>
+<rect x="128" y="243" width="9.0" height="14" rx="3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>CosyVoice3: 2 approved sounds</title></rect>
+<text x="145.0" y="255" fill="var(--fg)" font-size="14.5" font-weight="600">2</text>
+<text x="4" y="283" fill="var(--fg)" font-size="14.5">Higgs Audio v2</text>
+<rect x="128" y="271" width="4.5" height="14" rx="3" fill="url(#winhatch)" stroke="var(--accent)" stroke-width="1.5"><title>Higgs Audio v2: 1 approved sounds</title></rect>
+<text x="140.5" y="283" fill="var(--fg)" font-size="14.5" font-weight="600">1</text>
+<text x="4" y="311" fill="var(--fg)" font-size="14.5">Kyutai TTS</text>
+<rect x="128" y="299" width="4.5" height="14" rx="3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Kyutai TTS: 1 approved sounds</title></rect>
+<text x="140.5" y="311" fill="var(--fg)" font-size="14.5" font-weight="600">1</text>
+<text x="4" y="339" fill="var(--fg)" font-size="14.5">Parler-TTS</text>
+<rect x="128" y="327" width="4.5" height="14" rx="3" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.5"><title>Parler-TTS: 1 approved sounds</title></rect>
+<text x="140.5" y="339" fill="var(--fg)" font-size="14.5" font-weight="600">1</text>
+<text x="4" y="367" fill="var(--fg)" font-size="14.5">Dia2</text>
+<line x1="129" x2="129" y1="354" y2="370" stroke="var(--accent)" stroke-width="3"><title>Dia2: 0 approved sounds</title></line>
+<text x="136.0" y="367" fill="var(--fg)" font-size="14.5" font-weight="600">0</text>
+<text x="4" y="395" fill="var(--fg)" font-size="14.5">Kokoro</text>
+<line x1="129" x2="129" y1="382" y2="398" stroke="var(--accent)" stroke-width="3"><title>Kokoro: 0 approved sounds</title></line>
+<text x="136.0" y="395" fill="var(--fg)" font-size="14.5" font-weight="600">0</text>
+<text x="4" y="423" fill="var(--fg)" font-size="14.5">Zonos</text>
+<line x1="129" x2="129" y1="410" y2="426" stroke="var(--accent)" stroke-width="3"><title>Zonos: 0 approved sounds</title></line>
+<text x="136.0" y="423" fill="var(--fg)" font-size="14.5" font-weight="600">0</text>
+<line x1="0" x2="380" y1="434" y2="434" stroke="var(--line)"/>
+<text x="4" y="460" fill="var(--fg-2)" font-size="14.5" font-style="italic">StyleTTS2, VibeVoice-Realtime:</text>
+<text x="4" y="480" fill="var(--fg-2)" font-size="14.5" font-style="italic">not judged (American set only)</text>
+</svg>
+</div>
+<figcaption>The counts add to 35, not 33, because schwa and y were approved for two models each; counts are not a ranking of model quality.</figcaption>
+</figure>
+
+<p>Jump to: <a href="#results">results</a>⁠, <a href="#listen-yourself">listen to clips</a>⁠, <a href="#try-it-yourself">try the tool</a>⁠.</p>
+
+
+
+<h2 id="the-problem">The problem</h2>
+
+<p>Sound Garden is our free site for learning to read English. It needs a clean recording of each of the 46 sounds that phonics teaches. In phonics a letter is taught by its sound, not its name. The letter "m" is taught as "mmm", not "em". The letter "s" is "sss", not "ess". If a child hears the name, the blending step later fails: "em", "a", "pee" does not make&nbsp;"map".</p>
+
+<p>Stops and held sounds need different handling. A stop such as "b" must be short, a quick "b" with as little vowel after it as possible. A held sound such as "mmm" must be long and steady. Our 46 sounds fall into four groups: 15 vowels, 5 vowels followed by "r" (the "ar" of "car"), 16 held consonants (including "sh", "th", "ng" and "zh"), and 10 stops and short bursts (including "ch", "qu" and "x"). Schwa is the weak "uh" at the start of&nbsp;"about".</p>
+
+<p>Most TTS programs are built to read sentences. Asked for one sound, they often read the letter's name or add a vowel. That is the whole difficulty.</p>
+
+<p>Words used in this&nbsp;post:</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Words used in this post.</div>
+<div class="table-scroll" role="region" aria-label="Words used in this post." tabindex="0">
+<table>
+<caption>Words used in this post.</caption>
+<thead>
+<tr><th scope="col">Word</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">TTS</th><td><span class="nowrap">Text-to</span>-speech. A program that reads written text aloud.</td></tr>
+<tr><th scope="row">G2P</th><td>Grapheme to phoneme: the rules inside a TTS program that turn spelling into sounds before anything is spoken.</td></tr>
+<tr><th scope="row">Sound (phoneme)</th><td>One speech sound, such as the "m" in "map". Phonics matches letters to these. A "stop" (b, t, k) is over in a flash. A "held" sound (mmm, sss, fff) can be stretched. "Quiet th" is the sound in "thumb"; "voiced th" is the one in "this".</td></tr>
+<tr><th scope="row">Approved as is</th><td>Kamal judged that the take matches the reference sound well enough to use without change. It does not mean a child has learned from it.</td></tr>
+<tr><th scope="row">Take</th><td>One generated audio clip of one sound.</td></tr>
+<tr><th scope="row">Voice cloning</th><td>Giving a model a short recording and asking it to speak in that voice.</td></tr>
+<tr><th scope="row"><span class="nowrap">Non-commercial</span> licence</th><td>Permission to use a model for research or free projects, but not in a product that earns money.</td></tr>
+<tr><th scope="row">Voice Check</th><td>The listening page we built, where a person plays takes and marks each Right or Wrong.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2 id="what-failed-first">What failed first</h2>
+
+<p>Our first three rounds were built mostly on one voice, Kokoro-82M. We cut each sound out of a whole spoken word and stretched held sounds with WSOLA, a method that lengthens audio in time. For some sounds we used a human recording of the sound from Wikimedia Commons (CC BY-SA 3.0; none of that audio is published here) and changed its voice to the Kokoro voice with Seed-VC, a voice-conversion program. Seed-VC worked for vowels, but it mangled "sh" and ruined short bursts. Round 2 rebuilt the wrong sounds, and its own notes say the held sounds m, n, r, l, f, v and z were still unresolved.</p>
+
+<p>Most pass or fail verdicts in those rounds came from machine checks. Of 1,064 sound takes in round 3, only 22 passed both machine checks, and nobody had listened. Where a teacher did listen, the teacher rejected most of what we sent. On part 1 of round 1, the teacher marked 11 of 32 labelled sounds right (s, a, t, p, i, d, k, b, w, ss, sh) and 21 wrong. The notes are short and exact: "rrrr should be long, like stretching", "sounds like o" (for l) and "it should be zzz" (for zz). Our round 3 notes explain the second one: Seed-VC had turned "l" into "Ooh". A later review of round 3 style clips said the voices were good but very&nbsp;short.</p>
+
+
+
+<p>The turning point was Kamal's research into spelling. A TTS program does not hear what you want. It reads text, and its G2P rules decide which sounds to say. For Kokoro we checked that step on each spelling. Spellings that look obvious to a person came out as letter&nbsp;names.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">What Kokoro's G2P did with spellings that look obvious.</div>
+<div class="table-scroll" role="region" aria-label="What Kokoro's G2P did with spellings that look obvious." tabindex="0">
+<table>
+<caption>What Kokoro's G2P did with spellings that look obvious.</caption>
+<thead>
+<tr><th scope="col">Spelling we typed</th><th scope="col">What Kokoro said</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">rrr</th><td>"ar ar ar"</td></tr>
+<tr><th scope="row">lll</th><td>"el el el"</td></tr>
+<tr><th scope="row">sss</th><td>"es es es"</td></tr>
+<tr><th scope="row">nnn</th><td>"en en en"</td></tr>
+<tr><th scope="row">zzz</th><td>"zee zee zee"</td></tr>
+<tr><th scope="row">vvv</th><td>"vee vee vee"</td></tr>
+<tr><th scope="row">eh</th><td>"ay"</td></tr>
+<tr><th scope="row">ih</th><td>"eye"</td></tr>
+<tr><th scope="row">u</th><td>"you"</td></tr>
+<tr><th scope="row">e</th><td>"ee"</td></tr>
+<tr><th scope="row">g</th><td>"jee"</td></tr>
+<tr><th scope="row">w</th><td>"<span class="nowrap">double-u</span>"</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>Kamal collected tips on how to spell a sound so a speech engine says it. Stops: "buh." with a full stop keeps the stop clipped. Held sounds: tripled letters such as fff, sss and mmm give a held sound in engines that read characters. Short "oo": ask for "good" and trim the "g" and "d". For "ng": ask for "ing" and trim the "i". In Kokoro, tripling gives letter names for every letter except "mmm". The safe route for Kokoro is to write the sound in IPA (the international phonetic alphabet) with an&nbsp;override.</p>
+
+<p>Other models read characters as written. Chatterbox, F5-TTS, Dia2 and Higgs take "mmmm" and try to say it, as Kamal's notes predicted. Kokoro first rewrites the text with its own rules. That difference may explain some of what follows. We did not test it on its own. The spelling is part of the test, so every take in our listening tool shows the spelling it was&nbsp;given.</p>
+
+<h2 id="the-machine-critic-failed">The machine critic failed</h2>
+
+<p>If a program could tell a good "mmm" from a bad one, we could sort thousands of takes without a person. We tried five kinds of critic. We checked each against the teacher's verdicts and against sound clips from a professional phonics course that we use as a private reference. The tests were small: 32 to 47 reference clips for the naming tests. AUC is the chance that a critic scores a random approved take above a random rejected one; 0.5 is a coin flip, 1.0 is perfect. "Order consistency" asks whether a critic gives the same answer when two takes swap places; 0.0 means it just picked whichever came first or&nbsp;second.</p>
+
+<p>We tried five kinds of critic: four audio-listening AI models (Qwen2.5-Omni, Qwen2-Audio, Audio Flamingo 3 and Qwen3-Omni), and one group of similarity scores (HuBERT and wav2vec2, speech models that turn audio into numbers, plus a length match). For the naming tests we gave each critic a list of sounds and asked which one a clip was; "fit the list" below means the clip's sound was one of the&nbsp;options.</p>
+
+<figure id="fig-critics">
+<div class="svg-scroll tall">
+<svg viewBox="0 0 360 702" role="img" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans)">
+<title>Every machine critic we tried, against the bar we set and against chance</title>
+<desc>Panel A, accuracy at naming one isolated sound from 32 choices: Qwen3-Omni-30B 53 percent on 32 clips, Qwen2.5-Omni 32 percent on 47 clips, Audio Flamingo 3 28 percent, Qwen2-Audio 6 percent. Chance is about 3 percent and the bar we set was 80 percent. Panel B, agreement with the teacher as AUC where 0.5 is a coin flip: Qwen3-Omni 0.63, Qwen2.5-Omni 0.54, HuBERT 0.49 to 0.68, wav2vec2 posterior 0.46 to 0.66, length match 0.51. No critic came close.</desc>
+<text x="4" y="24" fill="var(--fg)" font-size="16" font-weight="600">A. Can it name one isolated sound?</text>
+<text x="4" y="46" fill="var(--fg-2)" font-size="14.5">Accuracy, 32 choices. Higher is better.</text>
+<line x1="265.6" x2="265.6" y1="86" y2="293" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="18.1" x2="18.1" y1="108" y2="130" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="18.1" x2="18.1" y1="162" y2="184" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="18.1" x2="18.1" y1="216" y2="238" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="18.1" x2="18.1" y1="270" y2="292" stroke="var(--fg-2)" stroke-width="2.5"/>
+<text x="16.1" y="80" fill="var(--fg-2)" font-size="14.5" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">chance 3%</text>
+<text x="269.6" y="80" text-anchor="end" fill="var(--fg)" font-size="14.5" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">our bar: 80%</text>
+<text x="4" y="105" fill="var(--fg)" font-size="14.5">Qwen3-Omni-30B, 32 clips</text>
+<rect x="8" y="114" width="170.7" height="12" rx="3" fill="var(--accent)"><title>Qwen3-Omni-30B: 53% correct</title></rect>
+<text x="185.7" y="125" fill="var(--fg)" font-size="14.5" font-weight="600">53%</text>
+<text x="4" y="159" fill="var(--fg)" font-size="14.5">Qwen2.5-Omni, 47 clips</text>
+<rect x="8" y="168" width="103.0" height="12" rx="3" fill="var(--accent)"><title>Qwen2.5-Omni: 32% correct</title></rect>
+<text x="118.0" y="179" fill="var(--fg)" font-size="14.5" font-weight="600">32%</text>
+<text x="4" y="213" fill="var(--fg)" font-size="14.5">Audio Flamingo 3</text>
+<rect x="8" y="222" width="90.2" height="12" rx="3" fill="var(--accent)"><title>Audio Flamingo 3: 28% correct</title></rect>
+<text x="105.2" y="233" fill="var(--fg)" font-size="14.5" font-weight="600">28%</text>
+<text x="4" y="267" fill="var(--fg)" font-size="14.5">Qwen2-Audio</text>
+<rect x="8" y="276" width="19.3" height="12" rx="3" fill="var(--accent)"><title>Qwen2-Audio: 6% correct</title></rect>
+<text x="34.3" y="287" fill="var(--fg)" font-size="14.5" font-weight="600">6%</text>
+<line x1="0" x2="360" y1="312" y2="312" stroke="var(--line)"/>
+<text x="4" y="344" fill="var(--fg)" font-size="16" font-weight="600">B. Does it agree with the teacher?</text>
+<text x="4" y="366" fill="var(--fg-2)" font-size="14.5">Agreement score (AUC). 1.0 is perfect.</text>
+<line x1="8.0" x2="8.0" y1="432" y2="454" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="115.3" x2="115.3" y1="432" y2="454" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="222.7" x2="222.7" y1="432" y2="454" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="330.0" x2="330.0" y1="432" y2="454" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="61.7" x2="61.7" y1="430" y2="456" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="8.0" x2="8.0" y1="486" y2="508" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="115.3" x2="115.3" y1="486" y2="508" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="222.7" x2="222.7" y1="486" y2="508" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="330.0" x2="330.0" y1="486" y2="508" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="61.7" x2="61.7" y1="484" y2="510" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="8.0" x2="8.0" y1="540" y2="562" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="115.3" x2="115.3" y1="540" y2="562" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="222.7" x2="222.7" y1="540" y2="562" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="330.0" x2="330.0" y1="540" y2="562" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="61.7" x2="61.7" y1="538" y2="564" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="8.0" x2="8.0" y1="594" y2="616" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="115.3" x2="115.3" y1="594" y2="616" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="222.7" x2="222.7" y1="594" y2="616" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="330.0" x2="330.0" y1="594" y2="616" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="61.7" x2="61.7" y1="592" y2="618" stroke="var(--fg-2)" stroke-width="2.5"/>
+<line x1="8.0" x2="8.0" y1="648" y2="670" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="115.3" x2="115.3" y1="648" y2="670" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="222.7" x2="222.7" y1="648" y2="670" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="330.0" x2="330.0" y1="648" y2="670" stroke="var(--line)" stroke-width="1.5"/>
+<line x1="61.7" x2="61.7" y1="646" y2="672" stroke="var(--fg-2)" stroke-width="2.5"/>
+<text x="8.0" y="690" text-anchor="start" fill="var(--fg-2)" font-size="14.5">0.4</text>
+<text x="115.3" y="690" text-anchor="middle" fill="var(--fg-2)" font-size="14.5">0.6</text>
+<text x="222.7" y="690" text-anchor="middle" fill="var(--fg-2)" font-size="14.5">0.8</text>
+<text x="330.0" y="690" text-anchor="end" fill="var(--fg-2)" font-size="14.5">1.0</text>
+<text x="59.7" y="400" fill="var(--fg-2)" font-size="14.5" stroke="var(--surface)" stroke-width="5" stroke-linejoin="round" paint-order="stroke">0.5 = coin flip</text>
+<text x="4" y="425" fill="var(--fg)" font-size="14.5">Qwen3-Omni-30B</text>
+<circle cx="131.4" cy="443" r="5.5" fill="var(--accent)"><title>Qwen3-Omni-30B: 0.63</title></circle>
+<text x="142.4" y="448" fill="var(--fg)" font-size="14.5" font-weight="600">0.63</text>
+<text x="4" y="479" fill="var(--fg)" font-size="14.5">Qwen2.5-Omni</text>
+<circle cx="83.1" cy="497" r="5.5" fill="var(--accent)"><title>Qwen2.5-Omni: 0.54</title></circle>
+<text x="94.1" y="502" fill="var(--fg)" font-size="14.5" font-weight="600">0.54</text>
+<text x="4" y="533" fill="var(--fg)" font-size="14.5">HuBERT-large layers</text>
+<line x1="56.3" x2="158.3" y1="551" y2="551" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="56.3" cy="551" r="5.5" fill="var(--accent)"><title>HuBERT-large layers: low end 0.49</title></circle>
+<circle cx="158.3" cy="551" r="5.5" fill="var(--accent)"><title>HuBERT-large layers: high end 0.68</title></circle>
+<text x="169.3" y="556" fill="var(--fg)" font-size="14.5" font-weight="600">0.49 to 0.68</text>
+<text x="4" y="587" fill="var(--fg)" font-size="14.5">wav2vec2 posterior</text>
+<line x1="40.2" x2="147.5" y1="605" y2="605" stroke="var(--accent)" stroke-width="3"/>
+<circle cx="40.2" cy="605" r="5.5" fill="var(--accent)"><title>wav2vec2 posterior: low end 0.46</title></circle>
+<circle cx="147.5" cy="605" r="5.5" fill="var(--accent)"><title>wav2vec2 posterior: high end 0.66</title></circle>
+<text x="158.5" y="610" fill="var(--fg)" font-size="14.5" font-weight="600">0.46 to 0.66</text>
+<text x="4" y="641" fill="var(--fg)" font-size="14.5">Length match</text>
+<circle cx="67.0" cy="659" r="5.5" fill="var(--accent)"><title>Length match: 0.51</title></circle>
+<text x="78.0" y="664" fill="var(--fg)" font-size="14.5" font-weight="600">0.51</text>
+</svg>
+</div>
+<figcaption>Every machine critic we tried. A: asked which of 32 sounds a clip is, the best got 53% and the bar we set for a usable critic was 80%. B: how well each critic's scores matched the teacher's approve and reject verdicts; ranges cover the layers and label sets we tried. None did better than 0.68, so we used human ears.</figcaption>
+</figure>
+
+<p>Our notes for this test conclude that no machine critic is trustworthy for these sounds, and that a human listener is the critic. We deleted the large audio-language critics afterwards.</p>
+
+<h2 id="the-loop">The loop</h2>
+
+<p>We changed the process to put a human at the centre and let machines do only the cheap&nbsp;work.</p>
+
+<ol>
+<li>Generate many takes of every sound from many models.</li>
+<li>Keep two takes per sound, per model, per accent, picked by a cheap automatic rank. The rank is half how close its sound shape is to the reference clip (MFCC features compared with dynamic time warping) and half how well its length fits.</li>
+<li>A person listens in Voice Check and marks takes Right or Wrong, with a comment and a better spelling.</li>
+<li>Fix the spellings and the model choices from those marks.</li>
+<li>Repeat.</li>
+</ol>
+
+<figure id="fig-loop">
+<div class="svg-scroll tall">
+<svg viewBox="0 0 340 550" role="img" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans)">
+<title>The loop: pick a sound and spellings, run 13 models, rank cheaply, a person listens, fix and run again</title>
+<desc>Five steps in a vertical flow. 1: pick a sound and spellings from Kamal's spelling notes, with the letter-name trap checked. 2: run 13 models on a shared GPU server, 2,116 takes kept. 3: a cheap automatic rank keeps the 2 best takes per model, a hint and not a verdict. 4: a person listens in Voice Check and marks Right or Wrong, with a comment and a better spelling; a side note says machine critics were tried and failed. 5: fix spellings, models and settings, then a dashed arrow returns to step 1.</desc>
+<defs><marker id="loophead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker><marker id="loopheadA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker></defs>
+<rect x="6" y="8" width="300" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<circle cx="32" cy="46.0" r="13" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="32" y="51.0" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="600">1</text>
+<text x="58" y="35" fill="var(--fg)" font-size="16" font-weight="600">Pick a sound and spellings</text>
+<text x="58" y="56" fill="var(--muted)" font-size="14">From Kamal&#x27;s spelling notes.</text>
+<text x="58" y="75" fill="var(--muted)" font-size="14">Letter-name trap checked.</text>
+<path d="M32 84 V104" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#loophead)"/>
+<rect x="6" y="106" width="300" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<circle cx="32" cy="144.0" r="13" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="32" y="149.0" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="600">2</text>
+<text x="58" y="133" fill="var(--fg)" font-size="16" font-weight="600">Run 13 models</text>
+<text x="58" y="154" fill="var(--muted)" font-size="14">On a shared GPU server.</text>
+<text x="58" y="173" fill="var(--muted)" font-size="14">2,116 takes kept.</text>
+<path d="M32 182 V202" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#loophead)"/>
+<rect x="6" y="204" width="300" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<circle cx="32" cy="242.0" r="13" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="32" y="247.0" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="600">3</text>
+<text x="58" y="231" fill="var(--fg)" font-size="16" font-weight="600">Rank cheaply</text>
+<text x="58" y="252" fill="var(--muted)" font-size="14">Keeps the 2 best takes per model.</text>
+<text x="58" y="271" fill="var(--muted)" font-size="14">A hint, not a verdict.</text>
+<path d="M32 280 V300" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#loophead)"/>
+<rect x="6" y="302" width="300" height="76" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="32" cy="340.0" r="13" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="32" y="345.0" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="600">4</text>
+<text x="58" y="329" fill="var(--fg)" font-size="16" font-weight="600">A person listens</text>
+<text x="58" y="350" fill="var(--muted)" font-size="14">In Voice Check: Right or Wrong,</text>
+<text x="58" y="369" fill="var(--muted)" font-size="14">a comment, a better spelling.</text>
+<path d="M196 378 V390" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+<rect x="58" y="390" width="248" height="34" rx="8" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="70" y="412" fill="var(--fg)" font-size="14">Machine critics tried and failed</text>
+<path d="M32 378 V444" stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#loophead)"/>
+<rect x="6" y="446" width="300" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+<circle cx="32" cy="484.0" r="13" fill="none" stroke="var(--muted)" stroke-width="1.5"/><text x="32" y="489.0" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="600">5</text>
+<text x="58" y="473" fill="var(--fg)" font-size="16" font-weight="600">Fix and run again</text>
+<text x="58" y="494" fill="var(--muted)" font-size="14">Spellings, models, settings.</text>
+<text x="58" y="513" fill="var(--muted)" font-size="14">Then back to step 1.</text>
+<path d="M306 484.0 H332 V46.0 H308" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#loopheadA)"/>
+<text x="6" y="540" fill="var(--muted)" font-size="14">Dashed: run again with the fixes.</text>
+</svg>
+</div>
+<figcaption>One pass of the loop. The machine rank only decides which takes are kept; a person decides what is right.</figcaption>
+</figure>
+
+<p>The rank is not a verdict, and we say so here. Because only two takes per model survive, a model can lose a sound because the rank dropped its best take. Kept takes were processed lightly: silence trimmed, volume matched, mono. No stretching or&nbsp;looping.</p>
+
+<h2 id="the-13-models">The 13 models</h2>
+
+<p>The British woman set has 11 models and the American woman set has 12. The Kyutai model ran only on the British set. StyleTTS2 and VibeVoice-Realtime ran only on the American set. With 46 sounds and 2 kept takes per sound per model, that gave 1,012 British takes and 1,104 American takes, 2,116 in all. Raw takes were more numerous, for example 1,104 British and 1,380 American takes for Kokoro, and stay on our&nbsp;server.</p>
+
+<p>Voices are our own where we could make them so. The cloning models cloned a short clip made by Kokoro, bf_emma for the British voice and af_heart for the American one. That is a synthetic voice, so no real person's voice was copied. Parler and Higgs were described in words instead. Kyutai used its built-in voice, from the VCTK corpus of real speakers who agreed to be recorded. VibeVoice used its built-in woman's voice. Zonos, Dia2 and VibeVoice would not say a bare sound, so we gave them the carrier phrase "The word is X." and cut the target out by forced alignment, which finds where each word sits in the&nbsp;audio.</p>
+
+
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">The 13 models. The seconds are wall-clock time per take on a shared GPU, so they are pessimistic.</div>
+<div class="table-scroll" role="region" aria-label="The 13 models. The seconds are wall-clock time per take on a shared GPU, so they are pessimistic." tabindex="0">
+<table class="last-wide">
+<caption>The 13 models. The seconds are wall-clock time per take on a shared GPU, so they are pessimistic.</caption>
+<thead>
+<tr><th scope="col">Model and seconds per take</th><th scope="col">How its voice was made</th><th scope="col">How we gave it spelling</th><th scope="col">Licence</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Kokoro, 0.1</th><td><span class="nowrap">Built-in</span> voices</td><td><span class="nowrap">Rule-based</span> front end (G2P); letter names unless IPA is used</td><td><span class="nowrap">Apache-2.0</span></td></tr>
+<tr><th scope="row">StyleTTS2, 1.1</th><td>Style copied from our American Kokoro voice</td><td><span class="nowrap">Rule-based</span> front end (G2P), American English</td><td>MIT (asks that listeners are told it is synthetic)</td></tr>
+<tr><th scope="row">Chatterbox, 2.1</th><td>Clone of our Kokoro voice</td><td>Typed as written</td><td>MIT</td></tr>
+<tr><th scope="row"><span class="nowrap">F5-TTS</span>, 4.7</th><td>Clone of our Kokoro voice</td><td>Typed as written</td><td>Code MIT, weights <span class="nowrap">CC-BY</span>-<span class="nowrap">NC-4.0</span> (<span class="nowrap">non-commercial</span>)</td></tr>
+<tr><th scope="row"><span class="nowrap">Parler-TTS</span>, 7.8</th><td>Described in words</td><td>Typed as written</td><td><span class="nowrap">Apache-2.0</span></td></tr>
+<tr><th scope="row">Kyutai TTS, 9.9</th><td><span class="nowrap">Built-in</span> voice from the VCTK corpus</td><td>Typed as written</td><td>Model <span class="nowrap">CC-BY</span>-4.0, code MIT and Apache</td></tr>
+<tr><th scope="row">CosyVoice3, 10.6</th><td>Clone of our Kokoro voice</td><td>Typed as written</td><td><span class="nowrap">Apache-2.0</span></td></tr>
+<tr><th scope="row">IndexTTS2, 12.1</th><td>Clone of our Kokoro voice</td><td>Typed as written</td><td>bilibili Model Use License: free below 100 million monthly users, and its outputs must not train other commercial models</td></tr>
+<tr><th scope="row">Higgs Audio v2, 12.2</th><td>Described in words</td><td>Typed as written</td><td>Boson Higgs Audio 2 Community License, which has a 100,<span class="nowrap">000-user</span> cap we have not checked in detail</td></tr>
+<tr><th scope="row">Fish <span class="nowrap">S2-Pro</span>, 12.4</th><td>Clone of our Kokoro voice</td><td>Typed as written</td><td>Fish Audio Community and Research License (<span class="nowrap">non-commercial</span>)</td></tr>
+<tr><th scope="row">Zonos, 13.5</th><td>Voice taken from our Kokoro clip; carrier phrase</td><td><span class="nowrap">Rule-based</span> front end (<span class="nowrap">espeak-ng</span>)</td><td><span class="nowrap">Apache-2.0</span></td></tr>
+<tr><th scope="row">VibeVoice-Realtime, 17.3</th><td><span class="nowrap">Built-in</span> woman's voice; carrier phrase</td><td>Typed as written</td><td>MIT</td></tr>
+<tr><th scope="row">Dia2, 45.3</th><td>Cloned from the start of our Kokoro clip; carrier phrase</td><td>Typed as written</td><td><span class="nowrap">Apache-2.0</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>A few licence notes. Several models are non-commercial, which matters if a free site might ever carry ads or a paid tier. Chatterbox, CosyVoice3, Parler-TTS and Kyutai (MIT, Apache-2.0 and CC-BY) supplied an approved take for 22 of the 33 approved sounds. The other 11 (e, u, oi/oy, s, b, c/k, d, g, sh, quiet th and qu) depend on Fish S2-Pro, IndexTTS2, F5-TTS or Higgs, whose licences are non-commercial or have conditions. The Kyutai voice comes from the VCTK corpus, which is CC-BY, so credit is owed. StyleTTS2 asks that listeners are told the voice is synthetic. We publish only clips from models whose licence allows&nbsp;it.</p>
+
+<h2 id="results">Results</h2>
+
+<p>On the British set, 33 of 46 sounds have at least one take Kamal approved as it stands. Three sounds (schwa, s and y) have two approved takes each, so 33 sounds have 36 approved takes between them. The per-model counts below add to 35 rather than 33 because schwa and y were each approved for two different models; the two approved s takes both came from Fish S2-Pro. Twelve sounds need a small fix: a, short oo, h, l, r, v, z, j, p, t, ch and x. One sound, aw/au, has no entry in his review text. Kamal saw the model name next to each take while he marked&nbsp;it.</p>
+
+<figure id="fig-matrix">
+<div class="svg-scroll tall">
+<svg viewBox="0 0 380 1628" role="img" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--sans)">
+<title>Which model won which sounds: approved takes for 46 British sounds across 11 models</title>
+<desc>A grid of 46 sounds by 11 models. A filled disc means a take from that model was approved as is; an open ring means the take was close and needs a small fix. Chatterbox has 19 approved sounds, Fish S2-Pro 4, IndexTTS2 4, F5-TTS 3, CosyVoice3 2, Higgs 1, Parler 1, Kyutai 1; Kokoro, Zonos and Dia2 have none. 33 of 46 sounds have at least one approved take, 12 need a small fix, 1 has no entry.</desc>
+<text x="4" y="22" fill="var(--fg-2)" font-size="15.5">British voice. 46 sounds, 11 models.</text>
+<circle cx="11" cy="45" r="6" fill="var(--accent)"/><text x="28" y="50" fill="var(--fg)" font-size="15.5">Approved as is</text>
+<circle cx="11" cy="69" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="28" y="74" fill="var(--fg)" font-size="15.5">Close, needs a small fix</text>
+<text x="5" y="98" fill="var(--fg-2)" font-size="15.5">Blank: not marked by the listener</text>
+<text transform="translate(211.3 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Chatterbox <tspan font-weight="600">19</tspan><title>Chatterbox: 19 sounds approved</title></text>
+<text transform="translate(228.0 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Fish S2-Pro <tspan font-weight="600">4</tspan><title>Fish S2-Pro: 4 sounds approved</title></text>
+<text transform="translate(244.8 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">IndexTTS2 <tspan font-weight="600">4</tspan><title>IndexTTS2: 4 sounds approved</title></text>
+<text transform="translate(261.4 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">F5-TTS <tspan font-weight="600">3</tspan><title>F5-TTS: 3 sounds approved</title></text>
+<text transform="translate(278.2 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">CosyVoice3 <tspan font-weight="600">2</tspan><title>CosyVoice3: 2 sounds approved</title></text>
+<text transform="translate(294.9 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Higgs <tspan font-weight="600">1</tspan><title>Higgs Audio v2: 1 sounds approved</title></text>
+<text transform="translate(311.6 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Kyutai <tspan font-weight="600">1</tspan><title>Kyutai TTS: 1 sounds approved</title></text>
+<text transform="translate(328.2 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Parler <tspan font-weight="600">1</tspan><title>Parler-TTS: 1 sounds approved</title></text>
+<text transform="translate(345.0 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Dia2 <tspan font-weight="600">0</tspan><title>Dia2: 0 sounds approved</title></text>
+<text transform="translate(361.6 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Kokoro <tspan font-weight="600">0</tspan><title>Kokoro: 0 sounds approved</title></text>
+<text transform="translate(378.4 230) rotate(-90)" text-anchor="start" fill="var(--fg)" font-size="15.5">Zonos <tspan font-weight="600">0</tspan><title>Zonos: 0 sounds approved</title></text>
+<line x1="0" x2="380" y1="238" y2="238" stroke="var(--line)" stroke-width="1"/>
+<text x="4" y="266" fill="var(--fg)" font-size="15.5" font-weight="600">Vowels</text><text x="376" y="266" text-anchor="end" fill="var(--fg-2)" font-size="15.5">12 of 15 approved</text>
+<text x="4" y="289" fill="var(--fg)" font-size="15.5">a</text><text x="102" y="289" fill="var(--fg-2)" font-size="15.5">æ</text>
+<text x="134" y="289" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="206.3" cy="284" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Chatterbox, a: close, needs a small fix</title></circle>
+<circle cx="306.6" cy="284" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Kyutai TTS, a: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="302" y2="302" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="313" fill="var(--fg)" font-size="15.5">e</text><text x="102" y="313" fill="var(--fg-2)" font-size="15.5">ɛ</text>
+<circle cx="239.8" cy="308" r="6" fill="var(--accent)"><title>IndexTTS2, e: approved as is</title></circle>
+<line x1="0" x2="380" y1="326" y2="326" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="337" fill="var(--fg)" font-size="15.5">i</text><text x="102" y="337" fill="var(--fg-2)" font-size="15.5">ɪ</text>
+<circle cx="206.3" cy="332" r="6" fill="var(--accent)"><title>Chatterbox, i: approved as is</title></circle>
+<line x1="0" x2="380" y1="350" y2="350" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="361" fill="var(--fg)" font-size="15.5">o</text><text x="102" y="361" fill="var(--fg-2)" font-size="15.5">ɑː</text>
+<circle cx="273.2" cy="356" r="6" fill="var(--accent)"><title>CosyVoice3, o: approved as is</title></circle>
+<line x1="0" x2="380" y1="374" y2="374" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="385" fill="var(--fg)" font-size="15.5">u</text><text x="102" y="385" fill="var(--fg-2)" font-size="15.5">ʌ</text>
+<circle cx="256.4" cy="380" r="6" fill="var(--accent)"><title>F5-TTS, u: approved as is</title></circle>
+<line x1="0" x2="380" y1="398" y2="398" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="409" fill="var(--fg)" font-size="15.5">schwa</text><text x="102" y="409" fill="var(--fg-2)" font-size="15.5">ə</text>
+<circle cx="206.3" cy="404" r="6" fill="var(--accent)"><title>Chatterbox, schwa: approved as is</title></circle>
+<circle cx="256.4" cy="404" r="6" fill="var(--accent)"><title>F5-TTS, schwa: approved as is</title></circle>
+<line x1="0" x2="380" y1="422" y2="422" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="433" fill="var(--fg)" font-size="15.5">ai / ay</text><text x="102" y="433" fill="var(--fg-2)" font-size="15.5">eɪ</text>
+<circle cx="206.3" cy="428" r="6" fill="var(--accent)"><title>Chatterbox, ai / ay: approved as is</title></circle>
+<line x1="0" x2="380" y1="446" y2="446" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="457" fill="var(--fg)" font-size="15.5">ee / ea</text><text x="102" y="457" fill="var(--fg-2)" font-size="15.5">iː</text>
+<circle cx="206.3" cy="452" r="6" fill="var(--accent)"><title>Chatterbox, ee / ea: approved as is</title></circle>
+<line x1="0" x2="380" y1="470" y2="470" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="481" fill="var(--fg)" font-size="15.5">igh / ie</text><text x="102" y="481" fill="var(--fg-2)" font-size="15.5">aɪ</text>
+<circle cx="206.3" cy="476" r="6" fill="var(--accent)"><title>Chatterbox, igh / ie: approved as is</title></circle>
+<line x1="0" x2="380" y1="494" y2="494" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="505" fill="var(--fg)" font-size="15.5">oa / ow</text><text x="102" y="505" fill="var(--fg-2)" font-size="15.5">oʊ</text>
+<circle cx="206.3" cy="500" r="6" fill="var(--accent)"><title>Chatterbox, oa / ow: approved as is</title></circle>
+<line x1="0" x2="380" y1="518" y2="518" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="529" fill="var(--fg)" font-size="15.5">oo (long)</text><text x="102" y="529" fill="var(--fg-2)" font-size="15.5">uː</text>
+<circle cx="206.3" cy="524" r="6" fill="var(--accent)"><title>Chatterbox, oo (long): approved as is</title></circle>
+<line x1="0" x2="380" y1="542" y2="542" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="553" fill="var(--fg)" font-size="15.5">oo (short)</text><text x="102" y="553" fill="var(--fg-2)" font-size="15.5">ʊ</text>
+<text x="134" y="553" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="206.3" cy="548" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Chatterbox, oo (short): close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="566" y2="566" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="577" fill="var(--fg)" font-size="15.5">aw / au</text><text x="102" y="577" fill="var(--fg-2)" font-size="15.5">ɔː</text>
+<text x="134" y="577" fill="var(--fg-2)" font-size="15.5" font-style="italic">no entry</text>
+<line x1="0" x2="380" y1="590" y2="590" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="601" fill="var(--fg)" font-size="15.5">ow / ou</text><text x="102" y="601" fill="var(--fg-2)" font-size="15.5">aʊ</text>
+<circle cx="206.3" cy="596" r="6" fill="var(--accent)"><title>Chatterbox, ow / ou: approved as is</title></circle>
+<line x1="0" x2="380" y1="614" y2="614" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="625" fill="var(--fg)" font-size="15.5">oi / oy</text><text x="102" y="625" fill="var(--fg-2)" font-size="15.5">ɔɪ</text>
+<circle cx="239.8" cy="620" r="6" fill="var(--accent)"><title>IndexTTS2, oi / oy: approved as is</title></circle>
+<line x1="0" x2="380" y1="638" y2="638" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="662" fill="var(--fg)" font-size="15.5" font-weight="600">R-vowels</text><text x="376" y="662" text-anchor="end" fill="var(--fg-2)" font-size="15.5">5 of 5 approved</text>
+<text x="4" y="685" fill="var(--fg)" font-size="15.5">ar</text><text x="102" y="685" fill="var(--fg-2)" font-size="15.5">ɑːɹ</text>
+<circle cx="323.2" cy="680" r="6" fill="var(--accent)"><title>Parler-TTS, ar: approved as is</title></circle>
+<line x1="0" x2="380" y1="698" y2="698" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="709" fill="var(--fg)" font-size="15.5">or</text><text x="102" y="709" fill="var(--fg-2)" font-size="15.5">ɔːɹ</text>
+<circle cx="206.3" cy="704" r="6" fill="var(--accent)"><title>Chatterbox, or: approved as is</title></circle>
+<line x1="0" x2="380" y1="722" y2="722" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="733" fill="var(--fg)" font-size="15.5">er / ir / ur</text><text x="102" y="733" fill="var(--fg-2)" font-size="15.5">ɜːɹ</text>
+<circle cx="206.3" cy="728" r="6" fill="var(--accent)"><title>Chatterbox, er / ir / ur: approved as is</title></circle>
+<line x1="0" x2="380" y1="746" y2="746" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="757" fill="var(--fg)" font-size="15.5">ear / eer</text><text x="102" y="757" fill="var(--fg-2)" font-size="15.5">ɪɹ</text>
+<circle cx="206.3" cy="752" r="6" fill="var(--accent)"><title>Chatterbox, ear / eer: approved as is</title></circle>
+<line x1="0" x2="380" y1="770" y2="770" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="781" fill="var(--fg)" font-size="15.5">air / are</text><text x="102" y="781" fill="var(--fg-2)" font-size="15.5">ɛɹ</text>
+<circle cx="206.3" cy="776" r="6" fill="var(--accent)"><title>Chatterbox, air / are: approved as is</title></circle>
+<line x1="0" x2="380" y1="794" y2="794" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="818" fill="var(--fg)" font-size="15.5" font-weight="600">Held consonants</text><text x="376" y="818" text-anchor="end" fill="var(--fg-2)" font-size="15.5">11 of 16 approved</text>
+<text x="4" y="841" fill="var(--fg)" font-size="15.5">f</text><text x="102" y="841" fill="var(--fg-2)" font-size="15.5">f</text>
+<circle cx="206.3" cy="836" r="6" fill="var(--accent)"><title>Chatterbox, f: approved as is</title></circle>
+<line x1="0" x2="380" y1="854" y2="854" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="865" fill="var(--fg)" font-size="15.5">h</text><text x="102" y="865" fill="var(--fg-2)" font-size="15.5">h</text>
+<text x="134" y="865" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="273.2" cy="860" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>CosyVoice3, h: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="878" y2="878" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="889" fill="var(--fg)" font-size="15.5">l</text><text x="102" y="889" fill="var(--fg-2)" font-size="15.5">l</text>
+<text x="134" y="889" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<line x1="0" x2="380" y1="902" y2="902" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="913" fill="var(--fg)" font-size="15.5">m</text><text x="102" y="913" fill="var(--fg-2)" font-size="15.5">m</text>
+<circle cx="206.3" cy="908" r="6" fill="var(--accent)"><title>Chatterbox, m: approved as is</title></circle>
+<line x1="0" x2="380" y1="926" y2="926" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="937" fill="var(--fg)" font-size="15.5">n</text><text x="102" y="937" fill="var(--fg-2)" font-size="15.5">n</text>
+<circle cx="206.3" cy="932" r="6" fill="var(--accent)"><title>Chatterbox, n: approved as is</title></circle>
+<line x1="0" x2="380" y1="950" y2="950" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="961" fill="var(--fg)" font-size="15.5">r</text><text x="102" y="961" fill="var(--fg-2)" font-size="15.5">ɹ</text>
+<text x="134" y="961" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="289.9" cy="956" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Higgs Audio v2, r: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="974" y2="974" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="985" fill="var(--fg)" font-size="15.5">s</text><text x="102" y="985" fill="var(--fg-2)" font-size="15.5">s</text>
+<circle cx="223.0" cy="980" r="6" fill="var(--accent)"><title>Fish S2-Pro, s: approved as is</title></circle>
+<line x1="0" x2="380" y1="998" y2="998" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1009" fill="var(--fg)" font-size="15.5">v</text><text x="102" y="1009" fill="var(--fg-2)" font-size="15.5">v</text>
+<text x="134" y="1009" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="206.3" cy="1004" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Chatterbox, v: close, needs a small fix</title></circle>
+<circle cx="306.6" cy="1004" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Kyutai TTS, v: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1022" y2="1022" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1033" fill="var(--fg)" font-size="15.5">w</text><text x="102" y="1033" fill="var(--fg-2)" font-size="15.5">w</text>
+<circle cx="206.3" cy="1028" r="6" fill="var(--accent)"><title>Chatterbox, w: approved as is</title></circle>
+<line x1="0" x2="380" y1="1046" y2="1046" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1057" fill="var(--fg)" font-size="15.5">y</text><text x="102" y="1057" fill="var(--fg-2)" font-size="15.5">j</text>
+<circle cx="273.2" cy="1052" r="6" fill="var(--accent)"><title>CosyVoice3, y: approved as is</title></circle>
+<circle cx="306.6" cy="1052" r="6" fill="var(--accent)"><title>Kyutai TTS, y: approved as is</title></circle>
+<line x1="0" x2="380" y1="1070" y2="1070" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1081" fill="var(--fg)" font-size="15.5">z</text><text x="102" y="1081" fill="var(--fg-2)" font-size="15.5">z</text>
+<text x="134" y="1081" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="206.3" cy="1076" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Chatterbox, z: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1094" y2="1094" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1105" fill="var(--fg)" font-size="15.5">sh</text><text x="102" y="1105" fill="var(--fg-2)" font-size="15.5">ʃ</text>
+<circle cx="289.9" cy="1100" r="6" fill="var(--accent)"><title>Higgs Audio v2, sh: approved as is</title></circle>
+<line x1="0" x2="380" y1="1118" y2="1118" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1129" fill="var(--fg)" font-size="15.5">th (quiet)</text><text x="102" y="1129" fill="var(--fg-2)" font-size="15.5">θ</text>
+<circle cx="223.0" cy="1124" r="6" fill="var(--accent)"><title>Fish S2-Pro, th (quiet): approved as is</title></circle>
+<line x1="0" x2="380" y1="1142" y2="1142" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1153" fill="var(--fg)" font-size="15.5">th (voiced)</text><text x="102" y="1153" fill="var(--fg-2)" font-size="15.5">ð</text>
+<circle cx="206.3" cy="1148" r="6" fill="var(--accent)"><title>Chatterbox, th (voiced): approved as is</title></circle>
+<line x1="0" x2="380" y1="1166" y2="1166" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1177" fill="var(--fg)" font-size="15.5">ng</text><text x="102" y="1177" fill="var(--fg-2)" font-size="15.5">ŋ</text>
+<circle cx="206.3" cy="1172" r="6" fill="var(--accent)"><title>Chatterbox, ng: approved as is</title></circle>
+<line x1="0" x2="380" y1="1190" y2="1190" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1201" fill="var(--fg)" font-size="15.5">zh</text><text x="102" y="1201" fill="var(--fg-2)" font-size="15.5">ʒ</text>
+<circle cx="206.3" cy="1196" r="6" fill="var(--accent)"><title>Chatterbox, zh: approved as is</title></circle>
+<line x1="0" x2="380" y1="1214" y2="1214" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1238" fill="var(--fg)" font-size="15.5" font-weight="600">Stops and bursts</text><text x="376" y="1238" text-anchor="end" fill="var(--fg-2)" font-size="15.5">5 of 10 approved</text>
+<text x="4" y="1261" fill="var(--fg)" font-size="15.5">b</text><text x="102" y="1261" fill="var(--fg-2)" font-size="15.5">b</text>
+<circle cx="223.0" cy="1256" r="6" fill="var(--accent)"><title>Fish S2-Pro, b: approved as is</title></circle>
+<line x1="0" x2="380" y1="1274" y2="1274" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1285" fill="var(--fg)" font-size="15.5">c / k</text><text x="102" y="1285" fill="var(--fg-2)" font-size="15.5">k</text>
+<circle cx="223.0" cy="1280" r="6" fill="var(--accent)"><title>Fish S2-Pro, c / k: approved as is</title></circle>
+<line x1="0" x2="380" y1="1298" y2="1298" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1309" fill="var(--fg)" font-size="15.5">d</text><text x="102" y="1309" fill="var(--fg-2)" font-size="15.5">d</text>
+<circle cx="239.8" cy="1304" r="6" fill="var(--accent)"><title>IndexTTS2, d: approved as is</title></circle>
+<line x1="0" x2="380" y1="1322" y2="1322" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1333" fill="var(--fg)" font-size="15.5">g</text><text x="102" y="1333" fill="var(--fg-2)" font-size="15.5">ɡ</text>
+<circle cx="239.8" cy="1328" r="6" fill="var(--accent)"><title>IndexTTS2, g: approved as is</title></circle>
+<line x1="0" x2="380" y1="1346" y2="1346" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1357" fill="var(--fg)" font-size="15.5">j</text><text x="102" y="1357" fill="var(--fg-2)" font-size="15.5">dʒ</text>
+<text x="134" y="1357" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="256.4" cy="1352" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>F5-TTS, j: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1370" y2="1370" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1381" fill="var(--fg)" font-size="15.5">p</text><text x="102" y="1381" fill="var(--fg-2)" font-size="15.5">p</text>
+<text x="134" y="1381" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="206.3" cy="1376" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Chatterbox, p: close, needs a small fix</title></circle>
+<circle cx="223.0" cy="1376" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Fish S2-Pro, p: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1394" y2="1394" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1405" fill="var(--fg)" font-size="15.5">t</text><text x="102" y="1405" fill="var(--fg-2)" font-size="15.5">t</text>
+<text x="134" y="1405" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="223.0" cy="1400" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Fish S2-Pro, t: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1418" y2="1418" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1429" fill="var(--fg)" font-size="15.5">ch</text><text x="102" y="1429" fill="var(--fg-2)" font-size="15.5">tʃ</text>
+<text x="134" y="1429" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="223.0" cy="1424" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Fish S2-Pro, ch: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1442" y2="1442" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1453" fill="var(--fg)" font-size="15.5">qu</text><text x="102" y="1453" fill="var(--fg-2)" font-size="15.5">kw</text>
+<circle cx="256.4" cy="1448" r="6" fill="var(--accent)"><title>F5-TTS, qu: approved as is</title></circle>
+<line x1="0" x2="380" y1="1466" y2="1466" stroke="var(--line)" stroke-width="0.5"/>
+<text x="4" y="1477" fill="var(--fg)" font-size="15.5">x</text><text x="102" y="1477" fill="var(--fg-2)" font-size="15.5">ks</text>
+<text x="134" y="1477" fill="var(--fg-2)" font-size="15.5" font-style="italic">fix</text>
+<circle cx="273.2" cy="1472" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>CosyVoice3, x: close, needs a small fix</title></circle>
+<line x1="0" x2="380" y1="1490" y2="1490" stroke="var(--line)" stroke-width="0.5"/>
+<line x1="0" x2="380" y1="1494" y2="1494" stroke="var(--fg-2)" stroke-width="1"/>
+<text x="4" y="1520" fill="var(--fg)" font-size="15.5" font-weight="600">Sounds approved</text>
+<text x="206.3" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">19</text>
+<text x="223.0" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">4</text>
+<text x="239.8" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">4</text>
+<text x="256.4" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">3</text>
+<text x="273.2" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">2</text>
+<text x="289.9" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">1</text>
+<text x="306.6" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">1</text>
+<text x="323.2" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">1</text>
+<text x="340.0" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">0</text>
+<text x="356.6" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">0</text>
+<text x="373.4" y="1520" text-anchor="middle" fill="var(--fg)" font-size="15.5" font-weight="600">0</text>
+<text transform="translate(211.3 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Chatterbox<title>Chatterbox: 19 sounds approved</title></text>
+<text transform="translate(228.0 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Fish S2-Pro<title>Fish S2-Pro: 4 sounds approved</title></text>
+<text transform="translate(244.8 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">IndexTTS2<title>IndexTTS2: 4 sounds approved</title></text>
+<text transform="translate(261.4 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">F5-TTS<title>F5-TTS: 3 sounds approved</title></text>
+<text transform="translate(278.2 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">CosyVoice3<title>CosyVoice3: 2 sounds approved</title></text>
+<text transform="translate(294.9 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Higgs<title>Higgs Audio v2: 1 sounds approved</title></text>
+<text transform="translate(311.6 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Kyutai<title>Kyutai TTS: 1 sounds approved</title></text>
+<text transform="translate(328.2 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Parler<title>Parler-TTS: 1 sounds approved</title></text>
+<text transform="translate(345.0 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Dia2<title>Dia2: 0 sounds approved</title></text>
+<text transform="translate(361.6 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Kokoro<title>Kokoro: 0 sounds approved</title></text>
+<text transform="translate(378.4 1528) rotate(-90)" text-anchor="end" fill="var(--fg)" font-size="15.5">Zonos<title>Zonos: 0 sounds approved</title></text>
+</svg>
+</div>
+<figcaption>33 of 46 sounds had at least one take approved as is, 12 needed a small fix, 1 has no entry; one listener; only the 2 best machine-ranked takes per model were in play; win counts are not a ranking of model quality.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Sounds with at least one approved take, by model (British set).</div>
+<div class="table-scroll" role="region" aria-label="Sounds with at least one approved take, by model (British set)." tabindex="0">
+<table>
+<caption>Sounds with at least one approved take, by model (British set).</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">Sounds approved</th><th scope="col">Which</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Chatterbox</th><td>19</td><td>8 vowels, 4 <span class="nowrap">r-vowels</span>, 7 held consonants</td></tr>
+<tr><th scope="row">Fish <span class="nowrap">S2-Pro</span></th><td>4</td><td>s, b, c/k, th (quiet)</td></tr>
+<tr><th scope="row">IndexTTS2</th><td>4</td><td>e, oi/oy, d, g</td></tr>
+<tr><th scope="row"><span class="nowrap">F5-TTS</span></th><td>3</td><td>u, schwa, qu</td></tr>
+<tr><th scope="row">CosyVoice3</th><td>2</td><td>short o, y</td></tr>
+<tr><th scope="row">Higgs Audio v2</th><td>1</td><td>sh</td></tr>
+<tr><th scope="row"><span class="nowrap">Parler-TTS</span></th><td>1</td><td>ar</td></tr>
+<tr><th scope="row">Kyutai TTS</th><td>1</td><td>y</td></tr>
+<tr><th scope="row">Kokoro, Zonos, Dia2</th><td>0</td><td>None approved</td></tr>
+<tr><th scope="row">StyleTTS2, VibeVoice-Realtime</th><td>Not judged</td><td>American set only, which has no review</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>By kind of sound: 12 of 15 vowels were approved (8 from Chatterbox), all 5 r-vowels (4 from Chatterbox, "ar" from Parler-TTS), 11 of 16 held consonants (7 from Chatterbox), and 5 of 10 stops and bursts, none from Chatterbox. Fish S2-Pro won b and c/k, IndexTTS2 won d and g, and F5-TTS won qu. CosyVoice3 won short o and y, not a stop. The CosyVoice3 short o take, spelled "aww", could be the short o or the aw/au sound in the review text; the total of 33 is the same either way. The sounds still open are j, p, t, ch and x among the stops, and h, l, r, v and z among the held consonants. No model got&nbsp;l.</p>
+
+<p>On the British set, no Kokoro take was approved. We ran it with checked spellings and IPA overrides, not as a clone, so this says little about Kokoro on other&nbsp;jobs.</p>
+
+<h2 id="listen-yourself">Listen yourself</h2>
+
+<p>Seven clips from our own run, all British set. Chatterbox and CosyVoice3 copy our synthetic Kokoro voice. Parler-TTS made its own voice from a description. Kamal gave the verdict in each caption. The reference course is not included&nbsp;here.</p>
+
+<ul>
+<li><figure class="clip"><figcaption>Chatterbox, MIT. Spelling "ee", long e. <strong>Approved.</strong></figcaption><audio controls preload="metadata" src="chatterbox-ee.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>Chatterbox, MIT. Spelling "mmmm", the held sound m. <strong>Approved.</strong></figcaption><audio controls preload="metadata" src="chatterbox-mmmm.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>Chatterbox, MIT. Spelling "fffff", the held sound f. <strong>Approved.</strong></figcaption><audio controls preload="metadata" src="chatterbox-fffff.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>CosyVoice3, Apache-2.0. Spelling "aww", short o. <strong>Approved.</strong></figcaption><audio controls preload="metadata" src="cosyvoice3-aww.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>Parler-TTS, Apache-2.0. Spelling "ahr", the "ar" of "car". <strong>Approved.</strong></figcaption><audio controls preload="metadata" src="parler-ahr.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>Chatterbox, MIT. Spelling "vvv". <strong>Needs a fix</strong>: Kamal heard "vah", with a vowel on the end.</figcaption><audio controls preload="metadata" src="chatterbox-vvv.mp3"></audio></figure></li>
+<li><figure class="clip"><figcaption>Chatterbox, MIT. Spelling "zzzz". <strong>Needs a fix</strong>: Kamal heard "zah", with a vowel on the end.</figcaption><audio controls preload="metadata" src="chatterbox-zzzz.mp3"></audio></figure></li>
+</ul>
+
+<p>The last two show the problem: a stray vowel on the end of a held sound is what Kamal marked down in&nbsp;both.</p>
+
+<h2 id="what-did-not-work">What did not work</h2>
+
+<ul>
+<li>Cutting sounds out of whole words, and stretching them with WSOLA. Held sounds never passed.</li>
+<li>Seed-VC voice conversion. It turned r into "Rawr", l into "Ooh", and ruined sh and short bursts.</li>
+<li>Every machine critic we tried, shown above. The strict machine gate in round 2 also failed sounds the teacher had approved.</li>
+<li>Bare single words. Dia2 hallucinated an "All right" noise, Zonos stopped after 0.03 seconds and VibeVoice mostly returned nothing, which is why they needed the carrier phrase.</li>
+<li>The 12 sounds that still need a small fix. Notes include v and z ("vah", "zah"), t from Fish ("tuh", which sounds like "two"), x with no "uu" at the end, and h as breath only.</li>
+<li>The sound l. Chatterbox and Parler gave an "llll" that Kamal marked wrong, since the sound should be the one in "al". No model got it.</li>
+</ul>
+
+<h2 id="the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</h2>
+
+<p>To measure and rank takes we used the published sound samples of a professional phonics course as a private listening reference. We kept private copies for measurement only. We did not clone, imitate or redistribute them. None of its audio is in this post or on the Voice Check site, and no model heard it as a voice to copy. The cloning models copied our own synthetic Kokoro voice instead. If you own your own reference clips, Voice Check lets you load them from your computer; they stay in your&nbsp;browser.</p>
+
+<aside>
+<h3>What this does not show</h3>
+<p>One person judged the British set, with model names visible, and one teacher judged some early clips. The American set has no human review. Only two takes per model were in play, chosen by a rough machine rank. Models were given different numbers of spelling options, so a model with more options had more chances. We counted the 33 of 46 ourselves from a review file. Nobody tested children's ears, so none of this says how well a child learns from any of these&nbsp;voices.</p>
+</aside>
+
+<h2 id="try-it-yourself">Try it yourself</h2>
+
+<p>Voice Check is a web page you can use on a desktop or a&nbsp;phone.</p>
+
+<ol>
+<li>Open <a href="https://oyekamal.github.io/Phonics-gemini/">oyekamal.github.io/<wbr>Phonics-gemini</a> and open Voice Check from the menu. Pick British woman or American woman. The American set is the one nobody has reviewed.</li>
+<li>Pick a sound, for example "v". Press play on each take. Each take shows its model, its voice and the spelling it was given. The Model filter lets you hear one model at a time.</li>
+<li>Mark each take Right or Wrong. Add a comment, and a better spelling to try if you have one.</li>
+<li>"Closest" marks the three takes per sound that a computer measure found most like the reference clip. It is a hint to save time, not a verdict.</li>
+<li>"Use" makes the whole app play that take, so you can hear it in context.</li>
+<li>If you have your own reference clips, use "Load reference clips from my computer". They stay in your browser and are never uploaded.</li>
+<li>Press "Copy my review" and paste the text into a new issue at <a href="https://github.com/oyekamal/Phonics-gemini/issues">github.com/<wbr>oyekamal/<wbr>Phonics-gemini/<wbr>issues</a>⁠.</li>
+</ol>
+
+<figure id="shot-desktop"><img src="shot-desktop.png" alt="Cropped view of Voice Check on a desktop browser, sound v. Four takes are visible, each with a play button, model name, voice, spelling, match score, Right, Wrong and Use buttons and a comment box. The top three carry a green Closest badge." loading="lazy" decoding="async" width="880" height="385"><figcaption>The live tool, desktop width, cropped to four takes. Anywhere the live tool prints the reference course's name, we replaced it with the word "reference".</figcaption></figure>
+<figure id="shot-phone"><img src="shot-phone.png" alt="Voice Check on a 390 pixel wide phone, cropped. Controls and the sound &quot;v&quot; stack in one column. The first take, CosyVoice3 with spelling vvv, is marked Wrong, with the comment &quot;no vowel at the end&quot; and the better spelling &quot;vv&quot;." loading="lazy" decoding="async" width="780" height="2300"><figcaption>The same tool on a phone. The comment and better spelling were typed by us for this picture; they are not a real review. "reference" again replaces the course's name.</figcaption></figure>
+
+<p>In the screenshots we replaced the reference course's name with the word "reference", because the live tool still shows the name. Code: <a href="https://github.com/oyekamal/Phonics-gemini">github.com/<wbr>oyekamal/<wbr>Phonics-gemini</a>⁠.</p>
+
+
+<h2 id="what-we-would-do-next">What we would do next</h2>
+
+<ol>
+<li>Finish the fix round for the 12 sounds, which is in progress and has no result yet, and get a person to listen again.</li>
+<li>Have a teacher review the American set, and make the listening blind by hiding model names and shuffling takes.</li>
+<li>Look for any approved take for l, which no model produced.</li>
+<li>Re-run the stops with more than two takes kept per model, so the rank cannot drop the best one.</li>
+<li>Compare the winning takes with children in a real lesson.</li>
+<li>Test a machine critic again once one scores 80% on naming isolated sounds. Until then the human ear stays the judge.</li>
+</ol>
+
+<h2 id="what-we-would-like-feedback-on">What we would like feedback on</h2>
+
+<p>If you teach reading, open the American set and tell us which takes are right and which are not. If you work on speech models, we would like to hear about any way to make a model say a held sound or a bare stop without a vowel. And if you have a machine critic that can name isolated sounds, test it against our marked takes&nbsp;first.</p>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Written by Kamal and the Orenda Project tinkering team.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="../../">All posts</a><a href="../../about/">About</a><a href="../../feed.xml">Feed</a></nav>
+  </div>
+</footer>
+</body>
+</html>
