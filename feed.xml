@@ -9,12 +9,12 @@
   <author><name>Kamal and the Orenda Project</name></author>
 <!-- ENTRIES:START -->
   <entry>
-    <title>13 text-to-speech models, judged by ear: which can say a phonics sound?</title>
+    <title>Rumi's phonics sounds failed one listener's ear. 13 TTS models got 33 of 46 past it</title>
     <link href="https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/" rel="alternate" type="text/html"/>
     <id>https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/</id>
     <published>2026-12-10T00:00:00Z</published>
     <updated>2026-12-10T00:00:00Z</updated>
-    <summary>We tested 13 text-to-speech models on 46 phonics sounds. One listener approved a take for 33 of 46 British-set sounds; machine critics failed and the American set is unreviewed.</summary>
+    <summary>Rumi's current phonics letter sounds are not correct by our listener's ear. 13 open TTS models gave a British-set take for 33 of 46 sounds; stops still fail. Phonics Studio is now open source.</summary>
   </entry>
   <entry>
     <title>Molde: can a 241 MB offline model write small phone apps?</title>
