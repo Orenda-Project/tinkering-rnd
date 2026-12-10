@@ -43,7 +43,7 @@
 
 <main id="main" class="wrap post-main">
 <article class="post">
-<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></nav>
+<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#two-baselines">Two baselines</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></nav>
   <header class="post-head">
     <p class="crumb"><a href="../../">All posts</a></p>
     <h1>13 text-to-speech models, judged by ear: which can say a phonics sound?</h1>
@@ -51,9 +51,9 @@
       <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
       <div><dt>Last checked</dt><dd><time datetime="2026-12-10">10 Dec 2026</time></dd></div>
       <div><dt>Code</dt><dd><a href="https://github.com/oyekamal/Phonics-gemini">GitHub</a></dd></div>
-      <div><dt>Read</dt><dd class="nowrap">17 min</dd></div>
+      <div><dt>Read</dt><dd class="nowrap">19 min</dd></div>
     </dl>
-<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
+<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-failed-first">What failed first</a></li><li><a href="#the-machine-critic-failed">The machine critic failed</a></li><li><a href="#the-loop">The loop</a></li><li><a href="#the-13-models">The 13 models</a></li><li><a href="#results">Results</a></li><li><a href="#two-baselines">Two baselines</a></li><li><a href="#listen-yourself">Listen yourself</a></li><li><a href="#what-did-not-work">What did not work</a></li><li><a href="#the-reference-clips-and-what-we-did-not-do">The reference clips, and what we did not do</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#what-we-would-do-next">What we would do next</a></li><li><a href="#what-we-would-like-feedback-on">What we would like feedback on</a></li></ol></details>
   </header>
 
   <div class="prose">
@@ -75,6 +75,7 @@
 <tr><th scope="row">Result, British set</th><td>33 sounds with an approved take, 12 needing a small fix, 1 with no entry (aw/au)</td></tr>
 <tr><th scope="row">Counted wins</th><td>Chatterbox 19 sounds, Fish <span class="nowrap">S2-Pro</span> 4, IndexTTS2 4, <span class="nowrap">F5-TTS</span> 3, others 1 or 2</td></tr>
 <tr><th scope="row">Not reviewed</th><td>The American set; children's ears; the 12 fixes</td></tr>
+<tr><th scope="row">Baselines</th><td>Closeness hint, 0 to 100: our current <span class="nowrap">in-product</span> clips 32, a teacher's recordings 34 (37 on the 19 reliable scores); approved takes beat the current clips 40 to 30 on 15 letters</td></tr>
 <tr><th scope="row">Licences</th><td>Four models with MIT, Apache or <span class="nowrap">CC-BY</span> licences cover 22 of the 33 approved sounds; the other 11 need models with <span class="nowrap">non-commercial</span> or conditional licences</td></tr>
 </tbody>
 </table>
@@ -638,6 +639,29 @@
 
 <p>On the British set, no Kokoro take was approved. We ran it with checked spellings and IPA overrides, not as a clone, so this says little about Kokoro on other&nbsp;jobs.</p>
 
+<h2 id="two-baselines">Two baselines</h2>
+
+<p>The closeness hint also let us score two sets we already own, using the same measure as the "Closest" badge in Voice Check (sound shape, length and loudness shape, compared with the reference clips). It is a hint for sorting, not a verdict, and this post makes no listening claim about these two&nbsp;sets.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Closeness hint (0 to 100) for two baselines, against the same reference clips.</div>
+<div class="table-scroll" role="region" aria-label="Closeness hint (0 to 100) for two baselines, against the same reference clips." tabindex="0">
+<table>
+<caption>Closeness hint (0 to 100) for two baselines, against the same reference clips.</caption>
+<thead>
+<tr><th scope="col">Set</th><th scope="col">Mean hint</th><th scope="col">Notes</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Our current <span class="nowrap">in-product</span> clips: the letter sounds our child reading check plays today, made by <span class="nowrap">text-to</span>-speech from spellings such as "buh", "duh" and "tuh"</th><td>32 (23 clips)</td><td>More than 1.5 times the reference length for 11 of 23. Four of the seven stops (c, d, g, j) run 0.58 to 0.99 seconds against 0.26 to 0.45. There are no clips for k, v or z.</td></tr>
+<tr><th scope="row">A teacher's own recordings: 24 letter sounds recorded by a staff member</th><td>34 (23 scored); 37 on the 19 reliable ones</td><td>Within 25% of the reference length for 11 of those 19. Four scores (f, p, m, u) are unreliable because our script split them wrongly. c was not scored because it shares the k sound.</td></tr>
+<tr><th scope="row">Approved British takes against our current clips, same 15 letters</th><td>40 against 30</td><td>The approved take scores higher for 11 of 15. The biggest gaps are stops: d 43 against 19, g 48 against 20, b 51 against 31. The approved takes were first picked by a similar measure, so this comparison favours them.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>Two readings, both limited. Our current clips score close to the median British-set take on the same 23 letters (34, across 11 models), and the long stops are one visible difference. Their spellings are the same ones that produced approved takes ("buh", "duh", "guh"), so the length, not the spelling, is the difference we measured. The teacher's recordings are the best natural-voice reference we own, and we can use them in our own work. The score does not say the recordings are better or worse than the approved takes, and this post makes no listening claim about either baseline. Neither set is embedded or linked on this&nbsp;page.</p>
+
 <h2 id="listen-yourself">Listen yourself</h2>
 
 <p>Seven clips from our own run, all British set. Chatterbox and CosyVoice3 copy our synthetic Kokoro voice. Parler-TTS made its own voice from a description. Kamal gave the verdict in each caption. The reference course is not included&nbsp;here.</p>
@@ -708,6 +732,8 @@
 <h2 id="what-we-would-like-feedback-on">What we would like feedback on</h2>
 
 <p>If you teach reading, open the American set and tell us which takes are right and which are not. If you work on speech models, we would like to hear about any way to make a model say a held sound or a bare stop without a vowel. And if you have a machine critic that can name isolated sounds, test it against our marked takes&nbsp;first.</p>
+
+<p>Licence: to be confirmed. The licence for the Voice Check code and for this post's text and figures will be added here once Kamal chooses one. The clips on this page were made with models licensed as listed in the models&nbsp;table.</p>
   </div>
 </article>
 </main>
