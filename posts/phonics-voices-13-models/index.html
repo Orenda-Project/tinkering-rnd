@@ -26,7 +26,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Rumi's phonics sounds failed one listener's ear. 13 TTS models got 33 of 46 past it","description":"Rumi's current phonics letter sounds are not correct by our listener's ear. 13 open TTS models gave a British-set take for 33 of 46 sounds; stops still fail. Phonics Studio is now open source.","datePublished":"2026-12-10","dateModified":"2026-12-10","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Rumi's phonics sounds failed one listener's ear. 13 TTS models got 33 of 46 past it","description":"Rumi's current phonics letter sounds are not correct by our listener's ear. 13 open TTS models gave a British-set take for 33 of 46 sounds; stops still fail. Phonics Studio is now open source.","datePublished":"2026-12-10","dateModified":"2026-12-18","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/phonics-voices-13-models/"}</script>
 </head>
 <body class="post-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +57,10 @@
   </header>
 
   <div class="prose">
+<aside>
+<p><strong>Update 2026-12-18: our own tiny models.</strong> We have since trained a small speaker and a small listener of our own. The speaker now adds fewer vowels after consonants and the listener is still below target. Details and numbers are in <a href="../phonics-own-tiny-models/">the follow-up post</a>.</p>
+</aside>
+
 <p><strong>The short version.</strong> We tested 13 text-to-speech (TTS) models on the 46 sounds that phonics teaches. One listener, Kamal from our project team, approved a take for 33 of them on the British-woman set (the sounds from a synthetic British-woman voice), and 12 more need a fix. "Approved" means it matched a reference sound well enough to use. He was the only judge and could see model names, so this was not blind. The American-woman set is&nbsp;unreviewed.</p>
 
 <p>Kamal also reports that the letter sounds Rumi (our teaching assistant) uses in FLN (foundational literacy and numeracy) are not correct sounds. These are the clips Jugnu, our child reading check, plays. That is a listening judgement relayed to us. No review file records it and we have not checked&nbsp;it.</p>

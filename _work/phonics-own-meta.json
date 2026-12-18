@@ -1,0 +1,11 @@
+{
+  "title": "Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target",
+  "slug": "phonics-own-tiny-models",
+  "description": "A 19M-parameter speaker says the 47 phonics sounds in a browser, and a 3 MB listener checks them. What we found about the added vowel, and where both models still fall short.",
+  "date": "2026-12-18",
+  "checked": "2026-12-18",
+  "stage": "Research",
+  "code_url": "https://github.com/Orenda-Project/phonics-studio",
+  "code_label": "Phonics Studio (the earlier tool)",
+  "reading_minutes": 5
+}

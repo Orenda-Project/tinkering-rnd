@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target | Orenda Tinkering R&amp;D</title>
+<meta name="description" content="A 19M-parameter speaker says the 47 phonics sounds in a browser, and a 3 MB listener checks them. What we found about the added vowel, and where both models still fall short.">
+<link rel="canonical" href="https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Orenda Tinkering R&amp;D" href="../../feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Orenda Tinkering R&amp;D">
+<meta property="og:title" content="Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target">
+<meta property="og:description" content="A 19M-parameter speaker says the 47 phonics sounds in a browser, and a 3 MB listener checks them. What we found about the added vowel, and where both models still fall short.">
+<meta property="og:url" content="https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/">
+<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target">
+<meta property="article:published_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target","description":"A 19M-parameter speaker says the 47 phonics sounds in a browser, and a 3 MB listener checks them. What we found about the added vowel, and where both models still fall short.","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Person","name":"Kamal"},"publisher":{"@type":"Organization","name":"Orenda Project"},"mainEntityOfPage":"https://orenda-project.github.io/tinkering-rnd/posts/phonics-own-tiny-models/"}</script>
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Orenda Tinkering R&amp;D</a>
+    <nav class="nav" aria-label="Site">
+      <a href="../../" aria-current="page">Posts</a>
+      <a href="../../about/">About</a>
+      <a href="../../feed.xml">Feed</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap post-main">
+<article class="post">
+<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></nav>
+  <header class="post-head">
+    <p class="crumb"><a href="../../">All posts</a></p>
+    <h1>Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target</h1>
+    <dl class="status" aria-label="Status of this work">
+      <div><dt>Stage</dt><dd class="stage-research">Research</dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/phonics-studio">Phonics Studio (the earlier tool)</a></dd></div>
+      <div><dt>Read</dt><dd class="nowrap">5 min</dd></div>
+    </dl>
+<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></details>
+  </header>
+
+  <div class="prose">
+<p><strong>The short version.</strong> This is an update to <a href="../phonics-voices-13-models/">our test of 13 TTS models</a>⁠. Since then we have trained two small models of our own for phonics: a speaker that says the 47 isolated sounds, and a listener that says whether a spoken sound is right. The speaker is better than it was, mainly because we found why consonants kept coming out as "ma", "na" and "sha". The listener is still below the target we set. Nothing here has been tested with children, and the audio is not&nbsp;public.</p>
+
+<h2 id="the-speaker">The speaker</h2>
+
+<p>The speaker is a Piper-style VITS model with about 19 million parameters (estimated from the 77 MB file size). The model runs in a web browser through onnxruntime-web. It was trained on VCTK (CC BY 4.0, a set of read English speech) plus a smaller set of isolated-sound clips and other adult speech. We keep a per-sound setting for length and noise, and we fix the random noise so each sound comes out the same each&nbsp;time.</p>
+
+<p>When Kamal listened to an earlier round, 36 of 46 sounds were judged correct. The most common fault was an added vowel after a consonant: "m" came out as "ma", "n" as "na", "sh" as&nbsp;"sha".</p>
+
+<h3 id="where-the-vowel-came-from">Where the vowel came from</h3>
+
+<p>Our first machine checks did not flag these. Our closeness score rated an "m" with a vowel as a good "m" (0.93 out of 1). So we added a different judge: a public wav2vec2 phone recogniser (wav2vec2-lv-60-espeak) that writes out the phones it hears. On our baked takes it heard a vowel after the consonant ("n aː" for both m and n, "ʃ a h" for sh), which matched what Kamal&nbsp;heard.</p>
+
+<p>We then ran the same recogniser over the training clips. Many of the isolated clips already carried a trailing vowel, and the augmented copies inherited it. The model had learned the vowel from the data. Cutting the vowel off, or dropping the clip, and then fine-tuning was the only change that lowered the count, and by a small&nbsp;margin.</p>
+
+<h3 id="the-numbers">The numbers</h3>
+
+<p>Our test is 51 takes (17 consonants, 3 voices, one noise draw each), or 153 takes with 3 noise draws. For each take the phone recogniser says whether it hears a vowel. Fewer is better. The 153-take version is steadier, so we use it to compare models.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Takes in which the recogniser hears a vowel. Lower is better.</div>
+<div class="table-scroll" role="region" aria-label="Takes in which the recogniser hears a vowel. Lower is better." tabindex="0">
+<table>
+<caption>Takes in which the recogniser hears a vowel. Lower is better.</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">All 17 consonants (153 takes)</th><th scope="col">m, n, sh, l, y only (45 takes)</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Previous best (X2, step 8000)</th><td>112</td><td>30</td></tr>
+<tr><th scope="row">Now (Y, step 1000)</th><td>99</td><td>25</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>Y is a fine-tune of the previous best on data where every consonant clip (stops excluded) was checked by the phone recogniser. It is an improvement, not a fix: 99 of 153 takes still have a vowel. These are machine counts. Nobody has re-listened to every&nbsp;take.</p>
+
+<p>Among the 60 draws we bake for each sound, takes with a clean consonant and no vowel now exist for m, n, sh, l, z, f, s, h, v and the voiced th (v and f have only one or two). For ng, r, y, w, qu, zh and the quiet th we found none, and l has only 5 clean takes among 60. The training set has too few vowel-free clips for those sounds, and the VCTK cut-outs we tried to repair mostly begin with the vowel, so there is nothing to trim. They need new, clean recordings of each sound said&nbsp;alone.</p>
+
+<h3 id="more-training-did-not-help">More training did not help</h3>
+
+<p>An overnight autopilot tried more than 25 variants (different learning rates, repeated clean clips, restarts from the best checkpoint). None beat Y at step 1000 on the m, n, sh, l, y count. On all 153 takes a few variants were 3 to 4 takes lower (95 to 96 against 99), which is within the noise of one draw set. At later steps the count was usually worse. More steps on the same data do not help. The data is the&nbsp;limit.</p>
+
+<h2 id="the-listener">The listener</h2>
+
+<p>The listener is a 3 MB model. For a spoken sound it answers correct, not sure or wrong. We want it to accept 80% of correct clips while accepting no more than 10% of wrong&nbsp;ones.</p>
+
+<div class="table-wrap">
+<div class="table-cap" aria-hidden="true">Share of clips accepted, on our internal test clips of adults.</div>
+<div class="table-scroll" role="region" aria-label="Share of clips accepted, on our internal test clips of adults." tabindex="0">
+<table>
+<caption>Share of clips accepted, on our internal test clips of adults.</caption>
+<thead>
+<tr><th scope="col">Model</th><th scope="col">Correct accepted</th><th scope="col">Wrong accepted</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Target</th><td>80%</td><td>10%</td></tr>
+<tr><th scope="row">X1, the best so far</th><td>57%</td><td>9%</td></tr>
+<tr><th scope="row">F, the one in our app today</th><td>49%</td><td>7%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p>We tried two ways to improve it. First, about 5,900 new adult clips (from VCTK and other adult speech sets, plus voice-converted and web-collected clips), after removing clips that leaked from the test speakers. At the 3 MB size, the best model trained on them accepted 47% of correct clips with 6% of wrong ones, below X1. A 5 MB version reached 54% and 7%, but our X1 at 5 MB scored 50% and 6%, and we ship the 3 MB size. Second, a judge built on the phone recogniser. It accepted 38% of correct clips and 18% of wrong ones. Neither beat X1 at the size we&nbsp;ship.</p>
+
+<h2 id="the-app">Both models in a browser</h2>
+
+<p>An internal web app runs the speaker and the listener in the browser, with no server for the models. It uses the new speaker and the older listener F; X1 is not in the app yet. Each sound is generated in about 0.4 seconds (mean 376 ms), and every one of the 47 live generations matches the stored take to within rounding. We showed it at an internal demo on 18 December. It is not&nbsp;public.</p>
+
+<h2 id="limits">What this does not show</h2>
+
+<ul>
+<li>No child has used or heard these models. The listener was tested on adult clips and one small set of children's clips.</li>
+<li>The listener is below target. At 57% accepted it would tell a teacher "not sure" about too many correct sounds.</li>
+<li>The vowel counts come from a recogniser, which is itself imperfect, and one listener's ear.</li>
+<li>Several sounds still fail: l, ng, r, y, w, qu, zh and the quiet th.</li>
+</ul>
+
+<h2 id="next">What is next</h2>
+
+<ol>
+<li>Record clean examples of the weak sounds, each said alone with no trailing vowel, and retrain the speaker on them.</li>
+<li>Get more clips of correctly said sounds for the listener, since the data it has is the limit, not the training length.</li>
+<li>Only then test with children.</li>
+</ol>
+
+<p>If you have clean recordings of isolated phonics sounds, or a way to make a model hold a sound without a vowel, we would like to hear from&nbsp;you.</p>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Written by Kamal and the Orenda Project tinkering team.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="../../">All posts</a><a href="../../about/">About</a><a href="../../feed.xml">Feed</a></nav>
+  </div>
+</footer>
+</body>
+</html>
