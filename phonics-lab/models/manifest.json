@@ -1,0 +1,1 @@
+{"speaker":{"file":"speaker/speaker.onnx","sampleRate":22050,"speakerId":1,"voice":"vctk_p228","takes":"speaker/takes/","best":"speaker/best.json","noiseZ":[1,192,2400],"noiseDp":[1,2,400]},"listener":{"files":{"3mb":"listener/listener_v7_tiny_3mb.onnx"},"default":"3mb","thresholds":"listener/thresholds.json","sids":"listener/sids.json"}}
