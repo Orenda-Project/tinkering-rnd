@@ -43,7 +43,7 @@
 
 <main id="main" class="wrap post-main">
 <article class="post">
-<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></nav>
+<nav class="toc toc-d" aria-label="Contents"><p class="toc-d-title">Contents</p><ol><li><a href="#update-18-dec">Update, 18 Dec afternoon</a></li><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></nav>
   <header class="post-head">
     <p class="crumb"><a href="../../">All posts</a></p>
     <h1>Our own tiny phonics models: a speaker that adds fewer vowels, a listener still below target</h1>
@@ -53,11 +53,21 @@
       <div><dt>Code</dt><dd><a href="https://github.com/Orenda-Project/phonics-studio">Phonics Studio (the earlier tool)</a></dd></div>
       <div><dt>Read</dt><dd class="nowrap">5 min</dd></div>
     </dl>
-<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></details>
+<details class="toc toc-m"><summary>Contents</summary><ol><li><a href="#update-18-dec">Update, 18 Dec afternoon</a></li><li><a href="#the-speaker">The speaker</a></li><li><a href="#the-listener">The listener</a></li><li><a href="#the-app">Both models in a browser</a></li><li><a href="#limits">What this does not show</a></li><li><a href="#next">What is next</a></li></ol></details>
   </header>
 
   <div class="prose">
 <p><strong>The short version.</strong> This is an update to <a href="../phonics-voices-13-models/">our test of 13 TTS models</a>⁠. Since then we have trained two small models of our own for phonics: a speaker that says the 47 isolated sounds, and a listener that says whether a spoken sound is right. The speaker is better than it was, mainly because we found why consonants kept coming out as "ma", "na" and "sha". The listener is still below the target we set. Nothing here has been tested with children, and the audio is not&nbsp;public.</p>
+
+<h2 id="update-18-dec">Update, 18 Dec afternoon</h2>
+
+<p>Three changes since this post went up this&nbsp;morning.</p>
+
+<p><strong>A new speaker run reduced the added vowel.</strong> In run Y6 we cut the full read sentences in the training mix to 25% of what they were, so the single-sound clips are not drowned out. Its step 500 checkpoint has a vowel in 87 of 153 takes, against 99 for the earlier best (Y, step 1000). On m, n, sh, l and y it scores 24 of 45 against 25 of 45, which is within noise. Later Y6 checkpoints did not do better: step 1000 scored 94 of 153 (27 of 45 on the five sounds) and step 1500 scored 96 of 153 (28 of 45), and step 2000 scored 98 of 153 (28 of 45). Our closeness score is level across these runs (0.573, 0.583 and 0.571 for Y6 steps 500, 1000 and 1500, against 0.570 for Y step 1000). The next run is set to export a checkpoint every 250 steps so we do not miss the peak. The five hard sounds are not fixed: l and y still carry a vowel in most&nbsp;takes.</p>
+
+<p><strong>A side-by-side listening review now exists in our internal tool.</strong> Each of the 47 sounds is shown next to a reference clip from the Rumi phonics audio library (v0.1.0, open-licensed, not yet approved by a specialist) and next to the best real recording from our own training data, picked by two machine checks. Coverage: the Rumi library has a clip for 27 of the 47 sounds, and 22 of those are human recordings. Our own data has a usable clip for 45 of the 47. A human listening review is the next step. The tool is internal and the audio is not&nbsp;public.</p>
+
+<p><strong>The listener is training again.</strong> This run (v10a) continues from the best model so far, X1. We have no new score for it yet, so the numbers in the listener table below have not&nbsp;changed.</p>
 
 <h2 id="the-speaker">The speaker</h2>
 
@@ -97,7 +107,7 @@
 
 <h3 id="more-training-did-not-help">More training did not help</h3>
 
-<p>An overnight autopilot tried more than 25 variants (different learning rates, repeated clean clips, restarts from the best checkpoint). None beat Y at step 1000 on the m, n, sh, l, y count. On all 153 takes a few variants were 3 to 4 takes lower (95 to 96 against 99), which is within the noise of one draw set. At later steps the count was usually worse. More steps on the same data do not help. The data is the&nbsp;limit.</p>
+<p>An overnight autopilot tried more than 25 variants (different learning rates, repeated clean clips, restarts from the best checkpoint). None of these beat Y at step 1000 on the m, n, sh, l, y count. (Y6, described in the update above, matched it.) On all 153 takes a few of these variants were 3 to 4 takes lower (95 to 96 against 99), which is within the noise of one draw set. At later steps the count was usually worse. More steps on the same data do not help. The data is the&nbsp;limit.</p>
 
 <h2 id="the-listener">The listener</h2>
 
@@ -124,7 +134,7 @@
 
 <h2 id="the-app">Both models in a browser</h2>
 
-<p>An internal web app runs the speaker and the listener in the browser, with no server for the models. It uses the new speaker and the older listener F; X1 is not in the app yet. Each sound is generated in about 0.4 seconds (mean 376 ms), and every one of the 47 live generations matches the stored take to within rounding. We showed it at an internal demo on 18 December. It is not&nbsp;public.</p>
+<p>An internal web app runs the speaker and the listener in the browser, with no server for the models. It uses the new speaker and the older listener F; X1 is not in the app yet. Each sound is generated in about 0.4 seconds (mean 376 ms), and every one of the 47 live generations matches the stored take to within rounding. We prepared it for an internal demo on 18 December. It is not&nbsp;public.</p>
 
 <h2 id="limits">What this does not show</h2>
 
