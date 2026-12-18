@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open phonics models: a speaker and a listener for the 47 sounds | Orenda Tinkering R&amp;D</title>
+<meta name="description" content="Download our two tiny phonics models: a speaker that says the 47 isolated English phonics sounds and a 3 MB listener that checks them. Both run in a browser. Research preview, not for commercial use.">
+<link rel="canonical" href="https://orenda-project.github.io/tinkering-rnd/phonics-models/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="Orenda Tinkering R&amp;D" href="../feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orenda Tinkering R&amp;D">
+<meta property="og:title" content="Open phonics models: a speaker and a listener for the 47 sounds">
+<meta property="og:description" content="Download our two tiny phonics models: a speaker that says the 47 isolated English phonics sounds and a 3 MB listener that checks them. Both run in a browser. Research preview, not for commercial use.">
+<meta property="og:url" content="https://orenda-project.github.io/tinkering-rnd/phonics-models/">
+<meta property="og:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open phonics models: a speaker and a listener for the 47 sounds">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orenda-project.github.io/tinkering-rnd/assets/og.png">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141415" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="post-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Orenda Tinkering R&amp;D</a>
+    <nav class="nav" aria-label="Site">
+      <a href="../">Posts</a>
+      <a href="../about/">About</a>
+      <a href="../feed.xml">Feed</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap post-main">
+<article class="post">
+  <header class="post-head">
+    <p class="crumb"><a href="../">All posts</a></p>
+    <h1>Open phonics models: a speaker and a listener for the 47&nbsp;sounds</h1>
+    <dl class="status" aria-label="Status of this work">
+      <div><dt>Stage</dt><dd class="stage-research">Research preview</dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div>
+      <div><dt>Licence</dt><dd>Non-commercial</dd></div>
+    </dl>
+  </header>
+  <div class="prose">
+<p>We trained two small models for teaching English phonics. The <strong>speaker</strong> says each of the 47 isolated phonics sounds: the pure sound, so /m/ is &ldquo;mmm&rdquo;, not &ldquo;em&rdquo; or &ldquo;muh&rdquo;. The <strong>listener</strong> hears a learner say one sound and answers correct, not sure or wrong. Both run in a web browser, with no server. We couldn&rsquo;t find an open model that says or judges isolated phonics sounds, so we made our&nbsp;own.</p>
+
+<h2 id="try">Try it</h2>
+<p><a href="../phonics-lab/"><strong>Open the Phonics Lab</strong></a>. It makes each sound live with the speaker, listens to you through the microphone and gives a verdict, and has a Compare tab with reference&nbsp;recordings.</p>
+
+<h2 id="download">Download and use</h2>
+<ul>
+<li><strong>Models:</strong> <a href="https://huggingface.co/oyekamal/phonics-models">huggingface.co/oyekamal/phonics-models</a>. The model card has a short quickstart for each model in&nbsp;Python.</li>
+<li><strong>Training code, critics and run log:</strong> <a href="https://github.com/Orenda-Project/phonics-model">github.com/Orenda-Project/phonics-model</a></li>
+<li><strong>The browser app:</strong> <a href="https://github.com/Orenda-Project/phonics-lab">github.com/Orenda-Project/phonics-lab</a></li>
+</ul>
+
+<h2 id="models">The two models</h2>
+<table>
+<thead><tr><th>Model</th><th>What it is</th><th>Size</th><th>Score</th></tr></thead>
+<tbody>
+<tr><td>Speaker (Y9, step 250)</td><td>Piper / VITS text-to-speech, fine-tuned on isolated sounds, ONNX</td><td>about 77&nbsp;MB</td><td>An unwanted vowel is heard after 87 of 153 test takes; best of all our runs so far</td></tr>
+<tr><td>Listener (X1)</td><td>Small classifier distilled from a larger model, ONNX</td><td>3&nbsp;MB</td><td>Accepts 57% of correct sounds and wrongly accepts 9% of wrong ones (target: 80% and 10%)</td></tr>
+</tbody>
+</table>
+<p>Neither is finished. The speaker still adds a short vowel after many consonants, and is weakest on l, y, ng, r, w, qu, zh and quiet th. The listener says &ldquo;not sure&rdquo; too often. Training continues and we update the models when a new version beats the old one on the same&nbsp;tests.</p>
+
+<h2 id="licence">Licence</h2>
+<p>Research preview, <strong>not for commercial use</strong>. Part of the training data is licensed for non-commercial use only, and the licence of some data is unclear. The model card lists each data source and its&nbsp;licence.</p>
+
+<p>How we built and tested them: <a href="../posts/phonics-own-tiny-models/">Our own tiny phonics models</a>.</p>
+  </div>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Written by Kamal and the Orenda Project tinkering team.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="../">All posts</a><a href="../about/">About</a><a href="../feed.xml">Feed</a></nav>
+  </div>
+</footer>
+</body>
+</html>
