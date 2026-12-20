@@ -71,7 +71,7 @@
 <thead><tr><th>Model</th><th>What it is</th><th>Size</th><th>Score</th></tr></thead>
 <tbody>
 <tr><td>Speaker (Yg9, step 250)</td><td>Piper / VITS text-to-speech, fine-tuned on isolated sounds, ONNX</td><td>about 77&nbsp;MB</td><td>An unwanted vowel is heard after 75 of 153 test takes (previous speaker: 77); a little lower on our general ruler, 0.570 against 0.577</td></tr>
-<tr><td>Listener (X1)</td><td>Small classifier distilled from a larger model, ONNX</td><td>3&nbsp;MB</td><td>Accepts 57% of correct sounds and wrongly accepts 9% of wrong ones (target: 80% and 10%)</td></tr>
+<tr><td>Listener (td5b)</td><td>Small classifier distilled from a larger teacher trained to reject an added vowel (&ldquo;muh&rdquo;), ONNX</td><td>3&nbsp;MB</td><td>Accepts 53% of correct sounds and wrongly accepts 9% of wrong ones on our clean test (the previous listener, X1: 57% and 9%). At the same 10% wrong-accept it accepts 78% on our larger test, against 68% for X1. Real &ldquo;muh&rdquo; clips are accepted 0% of the time, against 59% for X1. Weakness: on children&rsquo;s clips it lets through about twice as many neighbouring sounds as X1 at its shipped thresholds (15&ndash;18% against 8%)</td></tr>
 </tbody>
 </table>
 <p>Neither is finished. The speaker still adds a short vowel after many consonants, and is weakest on l, y, ng, r, w, qu, zh and quiet th. The listener says &ldquo;not sure&rdquo; too often. Training continues and we update the models when a new version beats the old one on the same&nbsp;tests.</p>
