@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Phonics lab</title>
 <meta name="claude:search" content="Phonics lab research preview: hear 47 English sounds from our own tiny speaker model, say one and get a verdict from our tiny listener model, and compare with open-licence recordings. Runs in your browser.">
-  <script type="module" crossorigin src="./assets/index-BFhoFKmb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B6G87BVA.css">
+  <script type="module" crossorigin src="./assets/index-BGH0zy8P.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index--DJialSr.css">
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
     <h1>Phonics lab</h1>
-    <p class="lede">Hear the 47 sounds, make them again, then say one and see what the listener thinks. Both models run in this browser; no audio leaves it.</p>
+    <p class="lede">Hear the 47 sounds as human recordings, try the experimental speaker model, then say one and see what the listener thinks. The listener and the speaker model run in this browser; no audio leaves it.</p>
     <div class="tabs" role="tablist" aria-label="Views">
       <button role="tab" id="tab-sounds" aria-selected="true" aria-controls="app" class="tab" type="button">Sounds</button>
       <button role="tab" id="tab-compare" aria-selected="false" aria-controls="compare" class="tab" type="button" tabindex="-1">Compare</button>
@@ -28,6 +28,7 @@
 </header>
 <main id="app" role="tabpanel" aria-labelledby="tab-sounds" aria-live="polite"></main>
 <main id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden></main>
-<footer class="foot"><p>Research preview. The models were trained partly on non-commercial data and are not for commercial use. The listener's verdict is a machine score that has not been checked on real children, so never use it to tell a child they are wrong.</p></footer>
+<footer class="foot"><p>Research preview. The models were trained partly on non-commercial data and are not for commercial use. The listener's verdict is a machine score that has not been checked on real children, so never use it to tell a child they are wrong.</p>
+<p id="credits">Sound recordings: 45 of the 47 are cut from the CSTR VCTK Corpus 0.92 (University of Edinburgh; speakers p228, p230, s5), licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; changes: cut, faded, lengthened at most 3 times. The other two (cons r, r or) are takes from our speaker model. <a href="https://github.com/Orenda-Project/phonics-model/blob/main/release/sounds/CREDITS.md" target="_blank" rel="noopener">Credits</a> · <a href="https://huggingface.co/datasets/oyekamal/phonics-sounds" target="_blank" rel="noopener">Dataset</a></p></footer>
 </body>
 </html>

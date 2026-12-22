@@ -46,22 +46,22 @@
     <h1>Open phonics models: a speaker and a listener for the 47&nbsp;sounds</h1>
     <dl class="status" aria-label="Status of this work">
       <div><dt>Stage</dt><dd class="stage-research">Research preview</dd></div>
-      <div><dt>Last checked</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div>
-      <div><dt>Licence</dt><dd>Non-commercial</dd></div>
+      <div><dt>Last checked</dt><dd><time datetime="2026-12-22">22 Dec 2026</time></dd></div>
+      <div><dt>Licence</dt><dd>Sounds: CC BY 4.0. Models: non-commercial, private for now</dd></div>
     </dl>
   </header>
   <div class="prose">
 <p>We trained two small models for teaching English phonics. The <strong>speaker</strong> says each of the 47 isolated phonics sounds: the pure sound, so /m/ is &ldquo;mmm&rdquo;, not &ldquo;em&rdquo; or &ldquo;muh&rdquo;. The <strong>listener</strong> hears a learner say one sound and answers correct, not sure or wrong. Both run in a web browser, with no server. We couldn&rsquo;t find an open model that says or judges isolated phonics sounds, so we made our&nbsp;own.</p>
 
 <h2 id="try">Try it</h2>
-<p><a href="../phonics-lab/"><strong>Open the Phonics Lab</strong></a>. It makes each sound live with the speaker, listens to you through the microphone and gives a verdict, and has a Compare tab with reference&nbsp;recordings.</p>
+<p><a href="../phonics-lab/"><strong>Open the Phonics Lab</strong></a>. It plays each sound as a human recording (cut from the VCTK corpus), can also make the sound with the experimental speaker model, listens to you through the microphone and gives a verdict, and has a Compare tab with reference&nbsp;recordings.</p>
 
 <h2 id="download">Download and use</h2>
+<p>The Phonics Lab now plays human recordings. The speaker model below is experimental and only runs inside the lab.</p>
 <ul>
-<li><strong>Download the speaker:</strong> <a href="https://huggingface.co/oyekamal/phonics-speaker">huggingface.co/oyekamal/phonics-speaker</a> (weights, a 3-step guide, and a ready recording of each&nbsp;sound)</li>
-<li><strong>Download the listener:</strong> <a href="https://huggingface.co/oyekamal/phonics-listener">huggingface.co/oyekamal/phonics-listener</a> (weights and a 3-step&nbsp;guide)</li>
-<li><strong>Every version and the training history:</strong> <a href="https://huggingface.co/oyekamal/phonics-models">huggingface.co/oyekamal/phonics-models</a></li>
-<li><strong>Training code, critics and run log:</strong> <a href="https://github.com/Orenda-Project/phonics-model">github.com/Orenda-Project/phonics-model</a></li>
+<li><strong>The 45 human sounds (new, 22 Dec 2026):</strong> <a href="https://huggingface.co/datasets/oyekamal/phonics-sounds">huggingface.co/datasets/oyekamal/phonics-sounds</a> (real VCTK speech cut into isolated sounds, CC BY 4.0, with credits and a list of weak&nbsp;points)</li>
+<li><strong>The models are temporarily private.</strong> Their weights saw data with an unclear licence, so we closed the three Hugging Face repos (phonics-speaker, phonics-listener, phonics-models) until a clean retrain. The model cards stay in the GitHub repo below, and the lab keeps running the current&nbsp;models.</li>
+<li><strong>Training code, critics, run log and the sound credits:</strong> <a href="https://github.com/Orenda-Project/phonics-model">github.com/Orenda-Project/phonics-model</a> (credits: <a href="https://github.com/Orenda-Project/phonics-model/blob/main/release/sounds/CREDITS.md">release/sounds/CREDITS.md</a>)</li>
 <li><strong>The browser app:</strong> <a href="https://github.com/Orenda-Project/phonics-lab">github.com/Orenda-Project/phonics-lab</a></li>
 <li><strong>The earlier tool that compared 13 TTS models:</strong> <a href="https://github.com/Orenda-Project/phonics-studio">github.com/Orenda-Project/phonics-studio</a> (<a href="../posts/phonics-voices-13-models/">write-up</a>)</li>
 </ul>
@@ -77,7 +77,7 @@
 <p>Neither is finished. The speaker still adds a short vowel after many consonants, and is weakest on l, y, ng, r, w, qu, zh and quiet th. The listener says &ldquo;not sure&rdquo; too often. Training continues and we update the models when a new version beats the old one on the same&nbsp;tests.</p>
 
 <h2 id="licence">Licence</h2>
-<p>Research preview, <strong>not for commercial use</strong>. Part of the training data is licensed for non-commercial use only, and the licence of some data is unclear. The model card lists each data source and its&nbsp;licence.</p>
+<p>The 45 human sounds are CC BY 4.0 (credit the CSTR VCTK Corpus). The models are a research preview, <strong>not for commercial use</strong>. Part of the training data is licensed for non-commercial use only, and the licence of some data is unclear. The model card in the GitHub repo lists each data source and its&nbsp;licence.</p>
 
 <p>How we built and tested them: <a href="../posts/phonics-own-tiny-models/">Our own tiny phonics models</a>.</p>
   </div>
